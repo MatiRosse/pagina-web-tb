@@ -56,9 +56,9 @@ window.dataLayer.push({
     <meta name="twitter:description" content="Calculá una indemnización por despido en Argentina con una herramienta orientativa basada en la LCT. Estimá antigüedad, preaviso, integración, SAC y vacaciones.">
     <meta name="twitter:image" content="https://tbabogados.com.ar/assets/img/socios-abogados-og.jpg">
 
-    <meta property="article:modified_time" content="2026-08-17">
+    <meta property="article:modified_time" content="2026-12-05">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"Calculadora de Indemnización por Despido","description":"Calculadora online orientativa de indemnización por despido en Argentina con conceptos de antigüedad, preaviso, integración, SAC proporcional y vacaciones no gozadas.","url":"https://tbabogados.com.ar/servicios/calculadoras/calculadora-despido/","applicationCategory":"FinanceApplication","applicationSubCategory":"Derecho laboral","operatingSystem":"Any","inLanguage":"es-AR","dateModified":"2026-08-17","keywords":"calculadora despido, indemnización por despido, liquidación final, despido sin causa, LCT, Argentina","isAccessibleForFree":true,"audience":{"@type":"Audience","audienceType":"Trabajadores despedidos o con dudas sobre su liquidación laboral en Argentina"},"offers":{"@type":"Offer","price":"0","priceCurrency":"ARS"},"author":{"@type":"Person","name":"Florencia Bulgheroni","url":"https://tbabogados.com.ar/dra-bulgheroni/"},"reviewedBy":{"@type":"Person","name":"Daniel Bulgheroni","url":"https://tbabogados.com.ar/dr-bulgheroni/"},"provider":{"@type":"LegalService","name":"TB Abogados","url":"https://tbabogados.com.ar"},"publisher":{"@type":"LegalService","name":"TB Abogados","url":"https://tbabogados.com.ar"},"citation":["https://www.argentina.gob.ar/normativa/nacional/25552/actualizacion","https://servicios.infoleg.gob.ar/infolegInternet/anexos/400000-404999/401266/norma.htm","https://www.argentina.gob.ar/normativa/nacional/ley-27802-423680/texto"]}</script>
+{"@context":"https://schema.org","@type":"WebApplication","name":"Calculadora de Indemnización por Despido","description":"Calculadora online orientativa de indemnización por despido en Argentina con conceptos de antigüedad, preaviso, integración, SAC proporcional y vacaciones no gozadas.","url":"https://tbabogados.com.ar/servicios/calculadoras/calculadora-despido/","applicationCategory":"FinanceApplication","applicationSubCategory":"Derecho laboral","operatingSystem":"Any","inLanguage":"es-AR","dateModified":"2026-12-05","keywords":"calculadora despido, indemnización por despido, liquidación final, despido sin causa, LCT, Argentina","isAccessibleForFree":true,"audience":{"@type":"Audience","audienceType":"Trabajadores despedidos o con dudas sobre su liquidación laboral en Argentina"},"offers":{"@type":"Offer","price":"0","priceCurrency":"ARS"},"author":{"@type":"Person","name":"Florencia Bulgheroni","url":"https://tbabogados.com.ar/dra-bulgheroni/"},"reviewedBy":{"@type":"Person","name":"Daniel Bulgheroni","url":"https://tbabogados.com.ar/dr-bulgheroni/"},"provider":{"@type":"LegalService","name":"TB Abogados","url":"https://tbabogados.com.ar"},"publisher":{"@type":"LegalService","name":"TB Abogados","url":"https://tbabogados.com.ar"},"citation":["https://www.argentina.gob.ar/normativa/nacional/25552/actualizacion","https://servicios.infoleg.gob.ar/infolegInternet/anexos/400000-404999/401266/norma.htm","https://www.argentina.gob.ar/normativa/nacional/ley-27802-423680/texto"]}</script>
     <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://tbabogados.com.ar/"},{"@type":"ListItem","position":2,"name":"Servicios","item":"https://tbabogados.com.ar/servicios/"},{"@type":"ListItem","position":3,"name":"Calculadoras","item":"https://tbabogados.com.ar/servicios/calculadoras/"},{"@type":"ListItem","position":4,"name":"Calculadora de Despido","item":"https://tbabogados.com.ar/servicios/calculadoras/calculadora-despido/"}]}</script>
     <script type="application/ld+json">
@@ -518,6 +518,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                                 <option value="6">6 meses (régimen general)</option>
                                 <option value="8">8 meses (solo si el CCT lo amplía; empresa de 6 a 100 personas)</option>
                                 <option value="12">12 meses (solo si el CCT lo amplía; empresa de hasta 5 personas)</option>
+                                <option value="0">No corresponde período de prueba</option>
                             </select>
                         </div>
 
@@ -528,6 +529,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                                 <option value="si">Sí</option>
                             </select>
                         </div>
+                    </div>
+
+                    <div>
+                        <label class="calc-label" for="tope-convenio">Tope indemnizatorio del convenio ($, opcional)</label>
+                        <input class="calc-input" id="tope-convenio" aria-describedby="tope-convenio-ayuda" placeholder="Ej: 1.200.000" type="text" inputmode="numeric" oninput="formatMiles(this)" />
+                        <p id="tope-convenio-ayuda" class="mt-2 text-sm text-gray-600">Ingresá el tope del art. 245 vigente a la fecha del despido, si lo conocés. Si dejás este campo vacío, la antigüedad se estima sin aplicar el tope.</p>
                     </div>
                 </div>
 
@@ -597,7 +604,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 <article class="topic-card p-6">
                     <div class="text-gold text-2xl mb-3"><i class="fa-solid fa-umbrella-beach"></i></div>
                     <h3 class="font-serif text-xl text-darkblue-900 mb-2">SAC y vacaciones</h3>
-                    <p class="text-gray-500 text-sm leading-relaxed">La herramienta estima SAC proporcional, vacaciones no gozadas y días trabajados del mes como referencia inicial.</p>
+                    <p class="text-gray-500 text-sm leading-relaxed">La herramienta estima el SAC proporcional como la doceava parte de lo devengado en el semestre, suponiendo un sueldo constante. También estima las vacaciones no gozadas y los días trabajados del mes.</p>
                 </article>
             </div>
         </section>
@@ -610,7 +617,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <div class="ymyl-sources-card" aria-labelledby="fuentes-oficiales-calc-despido">
                 <span class="ymyl-sources-eyebrow">Fuentes oficiales</span>
                 <h2 id="fuentes-oficiales-calc-despido" class="ymyl-sources-title">Normativa consultada</h2>
-                <p class="ymyl-sources-text">La calculadora usa la Ley de Contrato de Trabajo vigente y contempla las modificaciones de la Ley 27.802 sobre base indemnizatoria, variables, topes y preaviso.</p>
+                <p class="ymyl-sources-text">La calculadora aplica el régimen general de la Ley de Contrato de Trabajo. Para ingresos variables, cargá la base que surja del promedio más favorable de los últimos seis o doce meses, según el art. 245. Los demás rubros se estiman con el mismo sueldo bruto informado.</p>
                 <ul class="ymyl-sources-list">
                     <li><a href="https://www.argentina.gob.ar/normativa/nacional/25552/actualizacion" target="_blank" rel="noopener noreferrer">Ley 20.744 de Contrato de Trabajo, texto actualizado</a></li>
                     <li><a href="https://servicios.infoleg.gob.ar/infolegInternet/anexos/400000-404999/401266/norma.htm" target="_blank" rel="noopener noreferrer">Ley 27.742 - Ley Bases (InfoLEG)</a></li>
@@ -640,7 +647,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
         <section class="mb-16 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="ymyl-meta-card">
-                <p class="ymyl-meta-intro">Herramienta orientativa para trabajadores en Argentina, revisada conforme la LCT vigente y la Ley 27.802. La revisión legal más reciente se realizó el 17 de agosto de 2026.</p>
+                <p class="ymyl-meta-intro">Herramienta orientativa para trabajadores en Argentina, revisada conforme la LCT vigente y la Ley 27.802. La revisión legal más reciente se realizó el 5 de diciembre de 2026.</p>
                 <div class="ymyl-meta-grid">
                     <div class="ymyl-meta-item">
                         <span class="ymyl-meta-label">Redacción legal</span>
@@ -652,7 +659,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                     </div>
                     <div class="ymyl-meta-item">
                         <span class="ymyl-meta-label">Actualizado</span>
-                        <span class="ymyl-meta-value">17 de agosto de 2026</span>
+                        <span class="ymyl-meta-value">5 de diciembre de 2026</span>
                     </div>
                 </div>
             </div>
@@ -793,6 +800,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             return Math.max(0, Math.floor((finUtc - inicioUtc) / diaMs) + 1);
         }
 
+        function estimarSueldoMensual(sueldo, primerDia, ultimoDia, ingreso, despido) {
+            const desde = ingreso > primerDia ? ingreso : primerDia;
+            const hasta = despido < ultimoDia ? despido : ultimoDia;
+            if (desde.getTime() === primerDia.getTime() && hasta.getTime() === ultimoDia.getTime()) return sueldo;
+            return Math.min(sueldo, sueldo / 30 * diasEntreInclusive(desde, hasta));
+        }
+
         function setDefaultDismissalDate() {
             const input = document.getElementById('despido');
             if (!input || input.value) return;
@@ -811,7 +825,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             const ingresoValue = document.getElementById('ingreso').value;
             const despidoValue = document.getElementById('despido').value;
             const sueldoRaw = (document.getElementById('sueldo').value || '').replace(/\./g, '').replace(',', '.');
-            const periodoPruebaMeses = parseInt(document.getElementById('tamano-empresa').value, 10) || 6;
+            const periodoPruebaMeses = parseInt(document.getElementById('tamano-empresa').value, 10);
+            const topeConvenio = Number(document.getElementById('tope-convenio').value.replace(/\./g, ''));
             const otorgoPreaviso = document.getElementById('preaviso').value === 'si';
 
             const sueldo = parseFloat(sueldoRaw) || 0;
@@ -834,31 +849,39 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             const antiguedadComputable = aniosCompletos + (fechaDespido > sumarMeses(inicioFraccion, 3) ? 1 : 0);
             const enPeriodoPrueba = fechaDespido < sumarMeses(fechaIngreso, periodoPruebaMeses);
 
-            const baseIndemnizatoria = sueldo;
-            const indemnizacionAntiguedad = enPeriodoPrueba ? 0 : baseIndemnizatoria * antiguedadComputable;
-            const ultimoDiaMes = new Date(fechaDespido.getFullYear(), fechaDespido.getMonth() + 1, 0).getDate();
-            const diasRestantesMes = Math.max(0, ultimoDiaMes - fechaDespido.getDate());
+            const baseIndemnizatoria = topeConvenio > 0
+                ? Math.max(Math.min(sueldo, topeConvenio), sueldo * 0.67)
+                : sueldo;
+            const indemnizacionAntiguedad = enPeriodoPrueba ? 0 : baseIndemnizatoria * Math.max(1, antiguedadComputable);
+            const finMesDespido = new Date(fechaDespido.getFullYear(), fechaDespido.getMonth() + 1, 0);
+            const inicioMesDespido = new Date(fechaDespido.getFullYear(), fechaDespido.getMonth(), 1);
+            const diasRestantesMes = finMesDespido.getDate() - fechaDespido.getDate();
             const integracionMesDespido = enPeriodoPrueba || otorgoPreaviso ? 0 : (sueldo / 30) * diasRestantesMes;
-            const inicioSemestre = new Date(fechaDespido.getFullYear(), fechaDespido.getMonth() < 6 ? 0 : 6, 1);
-            const finSemestre = new Date(fechaDespido.getFullYear(), fechaDespido.getMonth() < 6 ? 6 : 12, 0);
-            const inicioSacComputable = fechaIngreso > inicioSemestre ? fechaIngreso : inicioSemestre;
-            const diasSemestre = diasEntreInclusive(inicioSemestre, finSemestre);
-            const diasSacTrabajados = diasEntreInclusive(inicioSacComputable, fechaDespido);
-            const sacProporcional = (sueldo / 2) * (Math.min(diasSemestre, diasSacTrabajados) / diasSemestre);
-
-            let diasVacacionesAnuales = 14;
-            if (aniosCompletos >= 5 && aniosCompletos < 10) diasVacacionesAnuales = 21;
-            if (aniosCompletos >= 10 && aniosCompletos < 20) diasVacacionesAnuales = 28;
-            if (aniosCompletos >= 20) diasVacacionesAnuales = 35;
+            const proporcionMesDespido = estimarSueldoMensual(sueldo, inicioMesDespido, finMesDespido, fechaIngreso, fechaDespido);
+            let remuneracionesSemestre = proporcionMesDespido;
+            for (let mes = fechaDespido.getMonth() < 6 ? 0 : 6; mes < fechaDespido.getMonth(); mes += 1) {
+                const primerDia = new Date(fechaDespido.getFullYear(), mes, 1);
+                const ultimoDia = new Date(fechaDespido.getFullYear(), mes + 1, 0);
+                remuneracionesSemestre += estimarSueldoMensual(sueldo, primerDia, ultimoDia, fechaIngreso, fechaDespido);
+            }
+            const sacProporcional = remuneracionesSemestre / 12;
 
             const inicioAnio = new Date(fechaDespido.getFullYear(), 0, 1);
+            const finAnio = new Date(fechaDespido.getFullYear(), 11, 31);
+            let diasVacacionesAnuales = 14;
+            if (finAnio > sumarAnios(fechaIngreso, 20)) diasVacacionesAnuales = 35;
+            else if (finAnio > sumarAnios(fechaIngreso, 10)) diasVacacionesAnuales = 28;
+            else if (finAnio > sumarAnios(fechaIngreso, 5)) diasVacacionesAnuales = 21;
+
             const inicioVacacionesComputable = fechaIngreso > inicioAnio ? fechaIngreso : inicioAnio;
-            const diasAnio = diasEntreInclusive(inicioAnio, new Date(fechaDespido.getFullYear(), 11, 31));
+            const diasAnio = diasEntreInclusive(inicioAnio, finAnio);
             const diasTrabajadosAnio = diasEntreInclusive(inicioVacacionesComputable, fechaDespido);
             const diasVacacionesProporcionales = diasVacacionesAnuales * (diasTrabajadosAnio / diasAnio);
             const vacacionesNoGozadas = (sueldo / 25) * diasVacacionesProporcionales;
-            const proporcionMesDespido = (sueldo / 30) * fechaDespido.getDate();
-            const preaviso = otorgoPreaviso || enPeriodoPrueba ? 0 : (aniosCompletos > 5 ? sueldo * 2 : sueldo);
+            const plazoPreaviso = enPeriodoPrueba
+                ? (despidoValue < '2026-03-06' ? 0.5 : 0)
+                : (fechaDespido > sumarAnios(fechaIngreso, 5) ? 2 : 1);
+            const preaviso = otorgoPreaviso ? 0 : sueldo * plazoPreaviso;
             const sacSobrePreavisoEIntegracion = (preaviso + integracionMesDespido) / 12;
 
             const total = indemnizacionAntiguedad

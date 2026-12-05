@@ -110,8 +110,8 @@
     function mobileQuestion(kicker, title, intro, body) {
         return '<div class="h-mobile-question"><p class="h-mobile-kicker">' + escape(kicker) + '</p><h3 tabindex="-1">' + escape(title) + '</h3>' + (intro ? '<p class="h-mobile-question-intro">' + escape(intro) + '</p>' : '') + body + '</div>';
     }
-    function mobileNumberQuestion(kicker, title, intro, label, min, value, kind) {
-        return mobileQuestion(kicker, title, intro, '<div class="h-mobile-number-wrap"><label for="mobile-number-input">' + escape(label) + '</label><div class="h-mobile-number-row"><input class="h-mobile-number" id="mobile-number-input" type="number" inputmode="numeric" min="' + min + '" max="20" step="1" value="' + value + '"><button type="button" class="h-mobile-next" data-mobile-number="' + kind + '">Continuar</button></div></div>');
+    function mobileNumberQuestion(kicker, title, intro, label, min, value, kind, max = 20) {
+        return mobileQuestion(kicker, title, intro, '<div class="h-mobile-number-wrap"><label for="mobile-number-input">' + escape(label) + '</label><div class="h-mobile-number-row"><input class="h-mobile-number" id="mobile-number-input" type="number" inputmode="numeric" min="' + min + '" max="' + max + '" step="1" value="' + value + '"><button type="button" class="h-mobile-next" data-mobile-number="' + kind + '">Continuar</button></div></div>');
     }
     function renderMobileWizard() {
         const content = $('mobile-wizard-content');
@@ -175,6 +175,7 @@
             { value:'unknown', label:'No lo sé' }
         ]));
         else if (mobileStep === 'siblings-count') content.innerHTML = mobileNumberQuestion(questionNumber, '¿Cuántos hermanos vivían?', 'Contá hermanos o medio hermanos vivos al momento del fallecimiento.', 'Cantidad de hermanos/as vivos', 0, state.siblings.length, 'siblings');
+        else if (mobileStep === 'half-siblings-count') content.innerHTML = mobileNumberQuestion(questionNumber, '¿Cuántos eran medios hermanos?', 'Contá los que compartían un solo padre o madre con la persona fallecida.', 'Cantidad de medios hermanos/as', 0, state.siblings.filter(sibling => sibling.half).length, 'half-siblings', state.siblings.length);
         else if (mobileStep === 'sibling-branches') content.innerHTML = mobileQuestion(questionNumber, '¿Algún hermano fallecido antes dejó hijos?', 'Los sobrinos pueden representar a ese hermano y este simulador no distribuye esa rama automáticamente.', mobileChoices([
             { value:'no', label:'No' },
             { value:'yes', label:'Sí' },
@@ -315,6 +316,10 @@
             afterMobileBranch(index);
         } else if (kind === 'siblings') {
             state.siblings = Array.from({ length:value }, () => ({ id:id() }));
+            mobileStep = value ? 'half-siblings-count' : 'sibling-branches';
+            refresh();
+        } else if (kind === 'half-siblings') {
+            state.siblings.forEach((sibling, index) => { sibling.half = index >= state.siblings.length - value; });
             mobileStep = 'sibling-branches';
             refresh();
         }
@@ -348,7 +353,13 @@
             if (c.status === 'before') grandchildren = '<div class="h-grandchildren">' + c.grandchildren.map((g, j) => card(g.id, 'Nieto/a ' + (i + 1) + '.' + (j + 1), '<small>Representa esta rama · vivía al abrirse la sucesión</small>', remove('remove-grandchild', g.id, 'nieto/a ' + (i + 1) + '.' + (j + 1)))).join('') + '</div><button type="button" class="h-add" id="add-grandchild-' + c.id + '" data-action="add-grandchild" data-id="' + c.id + '">+ Nieto/a de esta rama</button>';
             return '<div class="h-branch">' + card(c.id, name, control, remove('remove-child', c.id, name + ' y su rama'), c.status === 'before') + grandchildren + '</div>';
         }).join('');
-        const siblings = state.siblings.map((p, i) => card(p.id, 'Hermano/a ' + (i + 1), '', remove('remove-sibling', p.id, 'hermano/a ' + (i + 1)))).join('');
+        const siblings = state.siblings.map((sibling, index) => {
+            const name = (sibling.half ? 'Medio hermano/a ' : 'Hermano/a ') + (index + 1);
+            const field = '<label for="sibling-' + sibling.id + '">Parentesco</label><select id="sibling-' + sibling.id + '" data-sibling="' + sibling.id + '">' +
+                option('full', 'De ambos padres', sibling.half ? 'half' : 'full') +
+                option('half', 'De un solo padre o madre', sibling.half ? 'half' : 'full') + '</select>';
+            return card(sibling.id, name, field, remove('remove-sibling', sibling.id, name));
+        }).join('');
         $('family-tree').innerHTML = '<svg id="family-connections" class="h-connections" aria-hidden="true"></svg>' +
             '<section class="h-parents" aria-label="Padres"><p class="h-zone-label">Padres</p><div class="h-parent-cards">' + parents + '</div></section>' +
             '<section class="h-siblings" aria-label="Hermanos"><p class="h-zone-label">Hermanos/as</p><div class="h-side-cards">' + siblings + '</div></section>' +
@@ -682,6 +693,9 @@
             const c = state.children.find(c => c.id === el.dataset.child);
             c.status = el.value;
             if (c.status !== 'before') c.grandchildren = [];
+        } else if (el.dataset.sibling) {
+            const sibling = state.siblings.find(sibling => sibling.id === el.dataset.sibling);
+            sibling.half = el.value === 'half';
         } else return;
         hasSimulated = false; customized(); refresh(el.id);
     });

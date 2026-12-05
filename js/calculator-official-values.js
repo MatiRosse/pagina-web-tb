@@ -9,16 +9,19 @@
     const CACHE_TTL_MS = 6 * 60 * 60 * 1000;
 
     const CONTRIBUTION_CAP_BASE = {
-        // Resolución ANSES 304/2026, art. 3.
-        value: 4861685.38,
-        effectiveMonth: '2026-11',
-        ipcMonth: '2026-09'
+        // Resolución ANSES 327/2026, art. 3.
+        value: 4967183.95,
+        effectiveMonth: '2026-12',
+        ipcMonth: '2026-10'
     };
 
     const CONTRIBUTION_CAP_FALLBACKS = {
+        '2026-06': 4414652.38,
+        '2026-07': 4509567.41,
         '2026-08': 4594798.23,
         '2026-09': 4691748.47,
         '2026-10': 4769631.49,
+        '2026-11': 4861685.38,
         [CONTRIBUTION_CAP_BASE.effectiveMonth]: CONTRIBUTION_CAP_BASE.value
     };
 
@@ -220,12 +223,12 @@
 
     async function getArtFloor(date = new Date()) {
         const requestedPeriod = artPeriodStart(argentinaYearMonth(date));
+        const fallback = initialArtFloor(date);
+        if (requestedPeriod <= ART_FLOOR_BASE.periodStart) return fallback;
+
         const cacheKey = `tb-art-floor:${requestedPeriod}`;
         const cached = readCache(cacheKey);
         if (cached) return cached;
-
-        const fallback = initialArtFloor(date);
-        if (requestedPeriod < ART_FLOOR_BASE.periodStart) return fallback;
 
         try {
             const ripteValues = await fetchSeries(RIPTE_SERIES_ID, 48);

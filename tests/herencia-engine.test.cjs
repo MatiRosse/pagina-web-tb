@@ -80,6 +80,19 @@ test('tres hermanos se reparten por partes iguales sin clasificar el vínculo', 
 test('dos hermanos sin datos adicionales reciben mitades', () => {
     const r=good(base({siblings:[sibling('a'),sibling('b')]})); near(person(r,'a').own,.5); near(person(r,'b').own,.5);
 });
+test('cada medio hermano recibe la mitad de la cuota de un hermano bilateral', () => {
+    const full = sibling('full');
+    const halfA = { ...sibling('halfA'), half: true };
+    const halfB = { ...sibling('halfB'), half: true };
+    const mixed = good(base({ siblings: [full, halfA, halfB] }));
+    near(person(mixed, 'full').own, 0.5);
+    near(person(mixed, 'halfA').own, 0.25);
+    near(person(mixed, 'halfB').own, 0.25);
+
+    const onlyHalf = good(base({ siblings: [halfA, halfB] }));
+    near(person(onlyHalf, 'halfA').own, 0.5);
+    near(person(onlyHalf, 'halfB').own, 0.5);
+});
 test('testamento, circunstancias especiales y dudas no producen porcentajes', () => {
     for(const field of ['testament','special']) for(const value of ['yes','unknown']) blocked(base({children:[child('a')],[field]:value}),field);
 });

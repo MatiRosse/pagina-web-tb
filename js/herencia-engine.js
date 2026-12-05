@@ -1,4 +1,4 @@
-/* Sucesión intestada argentina. Reglas verificadas el 18/09/2026.
+/* Sucesión intestada argentina. Reglas verificadas el 05/12/2026.
  * Fuente: CCyC, arts. 498, 2424–2440. Ver docs/simulador-herencia.md.
  * Funciones puras: los porcentajes de la herencia nunca incluyen la mitad
  * ganancial del sobreviviente. Sin red, almacenamiento ni datos personales.
@@ -76,9 +76,14 @@
         } else if (married) {
             put('spouse', 'Cónyuge', 1, 1, 'Sin descendientes ni ascendientes, recibe toda la herencia y excluye a los hermanos (art. 2435).');
         } else {
-            const part = 1 / s.siblings.length;
-            s.siblings.forEach((p, i) => put(p.id, 'Hermano/a ' + (i + 1), part, part, 'Participa del reparto igualitario entre los hermanos cargados.'));
-            notes.push('Los hermanos cargados reciben partes iguales en esta simulación.');
+            const weight = sibling => sibling.half ? 1 : 2;
+            const totalWeight = s.siblings.reduce((total, sibling) => total + weight(sibling), 0);
+            s.siblings.forEach((p, i) => {
+                const part = weight(p) / totalWeight;
+                const label = (p.half ? 'Medio hermano/a ' : 'Hermano/a ') + (i + 1);
+                put(p.id, label, part, part, 'La cuota depende del parentesco de los hermanos que concurren (art. 2440).');
+            });
+            notes.push('Si concurren hermanos de ambos padres y medios hermanos, cada medio hermano recibe la mitad de la cuota de cada hermano de ambos padres (art. 2440).');
         }
         if (descendants.length || s.parents.length || married) s.siblings.forEach((p, i) => excluded.push({ label: 'Hermano/a ' + (i + 1), reason: 'Hay descendientes, ascendientes o cónyuge con prioridad (arts. 2435 y 2438).' }));
         if (s.partner) excluded.push({ label: 'Pareja sin matrimonio', reason: 'La convivencia, registrada o no, no otorga vocación hereditaria intestada. Los bienes propios de la pareja quedan fuera de esta cuenta (art. 2424).' });
