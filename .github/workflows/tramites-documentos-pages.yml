@@ -30,8 +30,7 @@ jobs:
       - name: Verificar índices y rutas de guías traducidas
         run: node --test tests/legal-guide-locales.test.mjs
       - name: Actualizar IPC y generar catálogo con precios indexables
-        # Si la API falla o su serie es incompleta, el trabajo falla y el sitio
-        # publicado conserva la última versión. No se inventan nuevos importes.
+        # Si falla la actualización, el catálogo se genera con el último IPC válido disponible.
         run: node scripts/build-tramites-documentos.mjs --update --published
       - name: Verificar catálogo generado y selección comercial
         run: node --test tests/tramites-pricing.test.mjs

@@ -12,6 +12,7 @@ for (const id of [...excluded, ...availability.pendingServiceIds]) {
 const services = base.services.filter(service => !excluded.has(service.id));
 
 export const IPC_URL = 'https://api.bcra.gob.ar/estadisticas/v4.0/Monetarias/27';
+const publishedIPCUrl = 'https://tbabogados.com.ar/data/tramites-ipc.json';
 export function nextMonth(month) {
   const [year, value] = month.split('-').map(Number);
   return `${year + (value === 12 ? 1 : 0)}-${String(value === 12 ? 1 : value + 1).padStart(2, '0')}`;
@@ -45,15 +46,59 @@ export function priceSnapshot(ipc) {
   const amount = price => Math.round(price * factor / base.rounding) * base.rounding;
   return {...base, factor, ipcMonth:ipc.at(-1).month, services:services.map(service => ({...service, options:service.options.map(o=>({...o,price:amount(o.price)})), extras:service.extras.map(e=>({...e,...(e.price===undefined?{}:{price:amount(e.price)})}))}))};
 }
-export async function fetchIPC(fetcher = fetch) {
+export async function fetchIPC(fetcher = fetch, now = new Date()) {
   const url = `${IPC_URL}?Desde=${base.baseMonth}-01&Limit=1000`;
   let lastError;
   for (let attempt=0;attempt<3;attempt++) {
     try {
       const response = await fetcher(url, {headers:{'Accept-Language':'es-AR'},signal:AbortSignal.timeout(20000)});
       if (!response.ok) throw new Error(`BCRA HTTP ${response.status}`);
-      return validateIPC(await response.json());
+      return validateIPC(await response.json(), now);
     } catch (error) { lastError = error; }
   }
   throw lastError;
+}
+
+function validateSnapshot(snapshot, now) {
+  if (snapshot?.source !== IPC_URL || !/^\d{4}-\d{2}-\d{2}$/.test(snapshot.verifiedAt) ||
+      !Array.isArray(snapshot.observations)) throw new Error('Copia del IPC inválida');
+  const detalle = snapshot.observations.map(({month, rate}) => ({fecha: `${month}-28`, valor: rate}));
+  const observations = validateIPC({status: 200, results: [{idVariable: 27, detalle}]}, now);
+  return {...snapshot, observations};
+}
+
+export async function updateIPCSnapshot(previous, {usePublished = false, fetcher = fetch, now = new Date()} = {}) {
+  let snapshot = validateSnapshot(previous, now);
+  let latestMonth = snapshot.observations.at(-1).month;
+  let fallbackSource = 'del repositorio';
+
+  if (usePublished) {
+    try {
+      const response = await fetcher(publishedIPCUrl, {signal: AbortSignal.timeout(20000), cache: 'no-store'});
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const published = validateSnapshot(await response.json(), now);
+      const publishedMonth = published.observations.at(-1).month;
+      if (publishedMonth > latestMonth ||
+          (publishedMonth === latestMonth && published.verifiedAt >= snapshot.verifiedAt)) {
+        snapshot = published;
+        latestMonth = publishedMonth;
+        fallbackSource = 'publicado';
+      }
+    } catch (error) {
+      console.warn(`No se pudo recuperar el IPC publicado: ${error.message}`);
+    }
+  }
+
+  try {
+    const observations = await fetchIPC(fetcher, now);
+    if (observations.at(-1).month < latestMonth) throw new Error('La serie del BCRA retrocedió respecto de la copia disponible');
+    const verifiedAt = new Intl.DateTimeFormat('sv-SE', {
+      timeZone: 'America/Argentina/Buenos_Aires', year: 'numeric', month: '2-digit', day: '2-digit'
+    }).format(now);
+    return {source: IPC_URL, observations, verifiedAt};
+  } catch (error) {
+    if (!usePublished) throw error;
+    console.warn(`Se conserva el IPC ${fallbackSource} hasta ${latestMonth}: ${error.message}`);
+    return snapshot;
+  }
 }

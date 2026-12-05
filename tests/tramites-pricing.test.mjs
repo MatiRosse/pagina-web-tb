@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {fetchIPC,validateIPC,priceSnapshot,nextMonth} from '../scripts/tramites-pricing.mjs';
+import {fetchIPC,validateIPC,priceSnapshot,nextMonth,updateIPCSnapshot,IPC_URL} from '../scripts/tramites-pricing.mjs';
 import base from '../data/tramites-documentos-base.mjs';
 import fs from 'node:fs';
 
@@ -53,6 +53,49 @@ test('ante caída de la API reintenta y falla sin devolver tarifas ficticias',as
   await assert.rejects(fetchIPC(async()=>{calls++;throw new Error('offline');}),/offline/);
   assert.equal(calls,3);
 });
+
+const repoIPC = {
+  source: IPC_URL,
+  verifiedAt: '2026-10-26',
+  observations: [{month: '2026-08', rate: 1.7}, {month: '2026-09', rate: 1.9}]
+};
+const publishedIPC = {
+  ...repoIPC,
+  verifiedAt: '2026-11-14',
+  observations: [...repoIPC.observations, {month: '2026-10', rate: 2.2}]
+};
+
+test('el catálogo conserva el IPC publicado y su fecha cuando el BCRA devuelve HTTP 500', async () => {
+  let attempts = 0;
+  const fetcher = async url => {
+    if (url.startsWith(IPC_URL)) {
+      attempts++;
+      return new Response(null, {status: 500});
+    }
+    return Response.json(publishedIPC);
+  };
+  const snapshot = await updateIPCSnapshot(repoIPC, {usePublished: true, fetcher, now: today});
+  assert.equal(attempts, 3);
+  assert.deepEqual(snapshot, publishedIPC);
+  assert.equal(priceSnapshot(snapshot.observations).ipcMonth, '2026-10');
+});
+
+test('el catálogo usa la copia del repositorio si ambas consultas externas fallan', async () => {
+  const fetcher = async () => new Response(null, {status: 503});
+  assert.deepEqual(await updateIPCSnapshot(repoIPC, {usePublished: true, fetcher, now: today}), repoIPC);
+  await assert.rejects(updateIPCSnapshot(repoIPC, {fetcher, now: today}), /BCRA HTTP 503/);
+});
+
+test('el catálogo descarta una serie anterior y adopta el siguiente mes válido del BCRA', async () => {
+  const shorter = repoIPC.observations.map(({month, rate}) => [month, rate]);
+  const latest = [...shorter, ['2026-10', 2.2], ['2026-11', 2.5]];
+  const fetcher = rows => async url => Response.json(url.startsWith(IPC_URL) ? payload(rows) : publishedIPC);
+  assert.deepEqual(await updateIPCSnapshot(repoIPC, {usePublished: true, fetcher: fetcher(shorter), now: today}), publishedIPC);
+  const updated = await updateIPCSnapshot(repoIPC, {usePublished: true, fetcher: fetcher(latest), now: today});
+  assert.deepEqual(updated.observations.map(({month, rate}) => [month, rate]), latest);
+  assert.equal(updated.verifiedAt, '2026-12-07');
+});
+
 test('el HTML indexable mantiene las tres jurisdicciones y los precios del Schema coinciden con el catálogo',()=>{
   const html=fs.readFileSync(new URL('../servicios/tramites-documentos/index.html',import.meta.url),'utf8');
   const select=html.match(/<select id="tramites-jurisdiction"[^>]*>(.*?)<\/select>/s)[1];

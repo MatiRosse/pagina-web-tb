@@ -59,9 +59,12 @@ expectativas, CER o ICL. Nunca se vuelve a ajustar un precio ya redondeado.
 La fecha de captura comercial, la verificación del IPC y el criterio de ajuste
 son información interna, conservada en los datos y en esta documentación.
 No se muestran en la página pública.
-Una respuesta inválida, serie incompleta, mes duplicado, período futuro o
-regresión del último mes detiene la generación. La versión publicada anterior
-permanece intacta si falla el proceso de actualización o despliegue.
+Si la actualización falla o devuelve una serie inválida, incompleta o anterior,
+el despliegue usa la copia válida más reciente entre la publicada y la del
+repositorio. Si la copia publicada no se puede recuperar o validar, se usa la del
+repositorio. El registro de la corrida indica el motivo y el mes utilizado, y el
+catálogo conserva la fecha de verificación de esa copia. El modo manual
+`--update` sigue informando la falla con un código de salida distinto de cero.
 
 ## Generación y verificación
 
