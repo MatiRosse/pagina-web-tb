@@ -530,12 +530,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                             </select>
                         </div>
                     </div>
-
-                    <div>
-                        <label class="calc-label" for="tope-convenio">Tope indemnizatorio del convenio ($, opcional)</label>
-                        <input class="calc-input" id="tope-convenio" aria-describedby="tope-convenio-ayuda" placeholder="Ej: 1.200.000" type="text" inputmode="numeric" oninput="formatMiles(this)" />
-                        <p id="tope-convenio-ayuda" class="mt-2 text-sm text-gray-600">Ingresá el tope del art. 245 vigente a la fecha del despido, si lo conocés. Si dejás este campo vacío, la antigüedad se estima sin aplicar el tope.</p>
-                    </div>
                 </div>
 
                 <button type="button" onclick="calcularIndemnizacion()" class="w-full bg-gold text-white font-bold py-3 px-4 rounded-xl mt-5 hover:bg-opacity-90 transition shadow-md">
@@ -826,7 +820,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             const despidoValue = document.getElementById('despido').value;
             const sueldoRaw = (document.getElementById('sueldo').value || '').replace(/\./g, '').replace(',', '.');
             const periodoPruebaMeses = parseInt(document.getElementById('tamano-empresa').value, 10);
-            const topeConvenio = Number(document.getElementById('tope-convenio').value.replace(/\./g, ''));
             const otorgoPreaviso = document.getElementById('preaviso').value === 'si';
 
             const sueldo = parseFloat(sueldoRaw) || 0;
@@ -849,10 +842,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             const antiguedadComputable = aniosCompletos + (fechaDespido > sumarMeses(inicioFraccion, 3) ? 1 : 0);
             const enPeriodoPrueba = fechaDespido < sumarMeses(fechaIngreso, periodoPruebaMeses);
 
-            const baseIndemnizatoria = topeConvenio > 0
-                ? Math.max(Math.min(sueldo, topeConvenio), sueldo * 0.67)
-                : sueldo;
-            const indemnizacionAntiguedad = enPeriodoPrueba ? 0 : baseIndemnizatoria * Math.max(1, antiguedadComputable);
+            const indemnizacionAntiguedad = enPeriodoPrueba ? 0 : sueldo * Math.max(1, antiguedadComputable);
             const finMesDespido = new Date(fechaDespido.getFullYear(), fechaDespido.getMonth() + 1, 0);
             const inicioMesDespido = new Date(fechaDespido.getFullYear(), fechaDespido.getMonth(), 1);
             const diasRestantesMes = finMesDespido.getDate() - fechaDespido.getDate();
@@ -903,7 +893,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             totalEl.textContent = formatCurrency(total);
 
             const conceptos = [
-                { label: `Indemnización por antigüedad (base art. 245: ${formatCurrency(baseIndemnizatoria)})`, value: indemnizacionAntiguedad },
+                { label: `Indemnización por antigüedad (base art. 245: ${formatCurrency(sueldo)})`, value: indemnizacionAntiguedad },
                 { label: 'Integración mes de despido', value: integracionMesDespido },
                 { label: 'SAC proporcional', value: sacProporcional },
                 { label: 'Vacaciones no gozadas', value: vacacionesNoGozadas },
