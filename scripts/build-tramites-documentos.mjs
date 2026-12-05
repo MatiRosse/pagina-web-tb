@@ -2,31 +2,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {renderNavbar, syncNavbar} from './navbar-template.mjs';
-import {fetchIPC, validateIPC, priceSnapshot, IPC_URL} from './tramites-pricing.mjs';
+import {updateIPCSnapshot, priceSnapshot, IPC_URL} from './tramites-pricing.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const snapshotPath = path.join(root,'data/tramites-ipc.json');
 const previous = JSON.parse(fs.readFileSync(snapshotPath,'utf8'));
-let observations = previous.observations;
-let verifiedAt = previous.verifiedAt;
-if (process.argv.includes('--update')) {
-  let publishedMonth = previous.observations.at(-1).month;
-  if (process.argv.includes('--published')) {
-    // Keep the last deployed month across independent daily Actions runs.
-    const response = await fetch('https://tbabogados.com.ar/data/tramites-ipc.json', {signal:AbortSignal.timeout(20000)});
-    if (response.ok) {
-      const published = await response.json();
-      if (published.observations?.[0]?.month === previous.observations[0].month) {
-        const rows = validateIPC({status:200,results:[{idVariable:27,detalle:published.observations.map(row=>({fecha:row.month+'-28',valor:row.rate}))}]});
-        publishedMonth = rows.at(-1).month;
-      }
-    } else if (response.status !== 404) throw new Error(`No se pudo verificar el último IPC publicado: HTTP ${response.status}`);
-  }
-  observations = await fetchIPC();
-  if (observations.at(-1).month < publishedMonth) throw new Error('El IPC retrocedió respecto del sitio publicado. Se conserva la versión anterior.');
-  if (observations.at(-1).month < previous.observations.at(-1).month) throw new Error('El IPC retrocedió. Se conserva el tarifario anterior.');
-  verifiedAt = new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Argentina/Buenos_Aires',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
-}
+const {observations, verifiedAt} = process.argv.includes('--update')
+  ? await updateIPCSnapshot(previous, {usePublished: process.argv.includes('--published')})
+  : previous;
 const data = priceSnapshot(observations);
 const availability = JSON.parse(fs.readFileSync(path.join(root,'data/tramites-disponibilidad.json'),'utf8'));
 const modifiedAt = [verifiedAt, availability.reviewedAt].sort().at(-1);
