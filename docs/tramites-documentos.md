@@ -38,8 +38,10 @@ descripciones son originales. No se usan los contactos ni el diseño de la fuent
 Los trámites sin importe siguen como «A cotizar». La búsqueda de actas en PBA es
 un servicio separado: no se presenta como precio de obtención de la partida.
 
-Todos los importes monetarios del tarifario comercial (incluidos adicionales)
-se ajustan desde esta base; los porcentajes permanecen constantes. Las tasas
+Desde el 15/12/2026, todas las modalidades con precio (incluidas las urgentes y
+las búsquedas) llevan un aumento comercial único del 20 % sobre el valor original.
+Los adicionales fijos solo se ajustan por IPC y se redondean al igual que las
+modalidades. Los porcentajes y las opciones a cotizar se mantienen. Las tasas
 oficiales reales deben confirmarse al cotizar. El IPC no sustituye una revisión
 de los aranceles del organismo ni determina sus importes oficiales.
 
@@ -50,10 +52,11 @@ https://api.bcra.gob.ar/estadisticas/v4.0/Monetarias/27
 Documentación oficial: https://www.bcra.gob.ar/apis-banco-central/
 
 Al capturar el tarifario, el último período publicado era agosto de 2026.
-Por eso se conserva ese mes como base. Los precios iniciales son exactamente
-los de referencia; septiembre y siguientes se aplicarán cuando se publiquen.
-Fórmula: `precio original × producto(1 + variación mensual / 100)` para meses
-posteriores a la base, con redondeo final al peso. No se aplica inflación anual,
+Por eso se conserva ese mes como base. El campo `factor` representa únicamente
+el IPC acumulado desde septiembre de 2026, inclusive.
+Cada modalidad se calcula como `precio original × 1,20 × factor` y cada
+adicional fijo como `importe original × factor`. Se redondea una sola vez
+al múltiplo de $500 superior o igual al resultado. No se aplica inflación anual,
 expectativas, CER o ICL. Nunca se vuelve a ajustar un precio ya redondeado.
 
 La fecha de captura comercial, la verificación del IPC y el criterio de ajuste

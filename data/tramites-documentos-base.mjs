@@ -88,7 +88,7 @@ export default {
   // Último IPC mensual publicado al capturar las tarifas. No se aplica de nuevo
   // inflación anterior a esta base ni se usan expectativas o inflación interanual.
   baseMonth:'2026-08',
-  currency:'ARS', rounding:1,
+  currency:'ARS', rounding:500,
   categories: {partidas:'Partidas y Registro Civil',apostillas:'Apostillas y legalizaciones',inmuebles:'Informes de inmuebles',catastro:'Catastro, ARBA y AGIP',escrituras:'Escrituras y testamentos',automotor:'Automotor',judiciales:'Cédulas y oficios',personas:'Informes personales'},
   jurisdictions: {caba:'CABA',pba:'Provincia de Buenos Aires',nacional:'Nacional'},
   services

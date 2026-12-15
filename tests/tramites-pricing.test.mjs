@@ -9,20 +9,41 @@ const available=base.services.filter(service=>!availability.excludedServiceIds.i
 
 const payload = rows => ({status:200,results:[{idVariable:27,detalle:rows.map(([month,rate])=>({fecha:month+'-28',valor:rate}))}]});
 const today=new Date('2026-12-07T12:00:00Z');
-test('conserva exactamente todas las tarifas base sin volver a aplicar el IPC base',()=>{
+test('aplica el 20 % una vez y respeta los múltiplos exactos sin aplicar el IPC base',()=>{
   const data=priceSnapshot(validateIPC(payload([['2026-08',1.7]]),today));
   assert.equal(data.factor,1);
-  assert.deepEqual(data.services,available);
-  assert.equal(data.services.find(s=>s.id==='dominio-inmueble-caba').options[0].price,23000);
+  assert.equal(data.rounding,500);
+  assert.equal(data.services.find(s=>s.id==='nacimiento-caba').options[0].price,24000);
+  assert.equal(base.services.find(s=>s.id==='nacimiento-caba').options[0].price,20000);
+  assert.equal(data.services.find(s=>s.id==='dominio-inmueble-caba').options[0].price,28000);
 });
 test('compone variaciones mensuales una sola vez y redondea desde la tarifa original',()=>{
   const ipc=validateIPC(payload([['2026-10',3],['2026-08',1.7],['2026-09',2]]),today);
   const first=priceSnapshot(ipc),repeat=priceSnapshot(ipc);
-  assert.equal(first.services.find(s=>s.id==='dominio-inmueble-caba').options[0].price,24164);
+  assert.equal(first.services.find(s=>s.id==='dominio-inmueble-caba').options[0].price,29000);
   assert.deepEqual(first,repeat);
   assert.equal(first.services.find(s=>s.id==='inscripcion-cautelar-caba').extras[0].percent,0.1);
-  assert.equal(first.services.find(s=>s.id==='testimonio-particular-caba').extras[0].price,23849);
+  assert.equal(first.services.find(s=>s.id==='testimonio-particular-caba').extras[0].price,24000);
 });
+test('noviembre de 2026: todas las modalidades llevan el 20 %, los adicionales solo IPC y ambos redondean hacia arriba',()=>{
+  const ipc=validateIPC(payload([['2026-08',1.7],['2026-09',1.9],['2026-10',2.2],['2026-11',1.5]]),today);
+  const data=priceSnapshot(ipc);
+  // Comprobación independiente con el IPC acumulado exacto, 1,05703927.
+  const expected=(price, multiplier)=>Math.ceil(price*105703927*multiplier/500000000000)*500;
+  for (const source of available) {
+    const result=data.services.find(s=>s.id===source.id);
+    assert.deepEqual(result.options,source.options.map(o=>({...o,price:expected(o.price,12)})),source.id);
+    assert.deepEqual(result.extras,source.extras.map(e=>e.price===undefined?e:{...e,price:expected(e.price,10)}),source.id);
+  }
+  assert.equal(data.services.find(s=>s.id==='nacimiento-caba').options[0].price,25500);
+  assert.deepEqual(data,priceSnapshot(ipc));
+});
+
+test('un importe apenas superior al múltiplo sube al siguiente escalón',()=>{
+  const ipc=validateIPC(payload([['2026-08',1.7],['2026-09',0.001]]),today);
+  assert.equal(priceSnapshot(ipc).services.find(s=>s.id==='nacimiento-caba').options[0].price,24500);
+});
+
 test('rechaza meses faltantes, repetidos y datos de otra variable',()=>{
   assert.throws(()=>validateIPC(payload([['2026-08',1.7],['2026-10',3]]),today),/salto/);
   assert.throws(()=>validateIPC(payload([['2026-08',1.7],['2026-08',2]]),today),/duplicado/);
@@ -37,7 +58,7 @@ test('rechaza IPC futuro, no numérico o de un mes sin cerrar',()=>{
 test('maneja deflación y el cambio de año sin sustituir por inflación anual',()=>{
   assert.equal(nextMonth('2026-12'),'2027-01');
   const data=priceSnapshot(validateIPC(payload([['2026-08',1.7],['2026-09',-1]]),today));
-  assert.equal(data.services.find(s=>s.id==='dominio-inmueble-caba').options[0].price,22770);
+  assert.equal(data.services.find(s=>s.id==='dominio-inmueble-caba').options[0].price,27500);
 });
 test('la búsqueda de actas en PBA queda separada de su solicitud y las cotizaciones no se convierten en cero',()=>{
   const acta=base.services.find(s=>s.id==='nacimiento-pba');
@@ -103,6 +124,8 @@ test('el HTML indexable mantiene las tres jurisdicciones y los precios del Schem
   assert.equal((html.match(/<article class="doc-card"/g)||[]).length,available.length);
   const schema=JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
   const data=JSON.parse(fs.readFileSync(new URL('../data/tramites-documentos.json',import.meta.url),'utf8'));
+  const snapshot=JSON.parse(fs.readFileSync(new URL('../data/tramites-ipc.json',import.meta.url),'utf8'));
+  assert.deepEqual(data,{...priceSnapshot(snapshot.observations),verifiedAt:snapshot.verifiedAt});
   const catalog=schema['@graph'].find(item=>item['@type']==='OfferCatalog');
   assert.equal(catalog.itemListElement.length,data.services.length);
   for(const item of catalog.itemListElement){

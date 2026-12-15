@@ -6,7 +6,7 @@
   },
   "baseMonth": "2026-08",
   "currency": "ARS",
-  "rounding": 1,
+  "rounding": 500,
   "categories": {
     "partidas": "Partidas y Registro Civil",
     "apostillas": "Apostillas y legalizaciones",
@@ -31,13 +31,13 @@
       "options": [
         {
           "label": "Común",
-          "price": 23437,
+          "price": 29500,
           "time": "5–6 días",
           "note": ""
         },
         {
           "label": "Urgente",
-          "price": 38722,
+          "price": 48500,
           "time": "2–3 días",
           "note": ""
         }
@@ -54,13 +54,13 @@
       "options": [
         {
           "label": "Común",
-          "price": 23437,
+          "price": 29500,
           "time": "5–6 días",
           "note": ""
         },
         {
           "label": "Urgente",
-          "price": 32608,
+          "price": 41000,
           "time": "2–3 días",
           "note": ""
         }
@@ -77,13 +77,13 @@
       "options": [
         {
           "label": "Común",
-          "price": 15285,
+          "price": 19500,
           "time": "4–5 días",
           "note": ""
         },
         {
           "label": "Urgente",
-          "price": 25475,
+          "price": 32000,
           "time": "2–3 días",
           "note": ""
         }
@@ -100,13 +100,13 @@
       "options": [
         {
           "label": "Común",
-          "price": 48912,
+          "price": 61000,
           "time": "10–12 días",
           "note": ""
         },
         {
           "label": "Urgente",
-          "price": 89672,
+          "price": 112000,
           "time": "4–6 días",
           "note": ""
         }
@@ -123,13 +123,13 @@
       "options": [
         {
           "label": "Común",
-          "price": 48912,
+          "price": 61000,
           "time": "10–12 días",
           "note": ""
         },
         {
           "label": "Urgente",
-          "price": 89672,
+          "price": 112000,
           "time": "4–6 días",
           "note": ""
         }
@@ -146,13 +146,13 @@
       "options": [
         {
           "label": "Común",
-          "price": 35665,
+          "price": 44500,
           "time": "8–10 días",
           "note": ""
         },
         {
           "label": "Urgente",
-          "price": 71330,
+          "price": 89000,
           "time": "3–6 días",
           "note": ""
         }
@@ -169,7 +169,7 @@
       "options": [
         {
           "label": "Estándar",
-          "price": 28532,
+          "price": 36000,
           "time": "10–12 días",
           "note": ""
         }
@@ -196,7 +196,7 @@
       "options": [
         {
           "label": "Estándar",
-          "price": 23437,
+          "price": 29500,
           "time": "2–3 días",
           "note": ""
         }
@@ -223,13 +223,13 @@
       "options": [
         {
           "label": "Común",
-          "price": 147755,
+          "price": 184000,
           "time": "2 meses",
           "note": ""
         },
         {
           "label": "Urgente",
-          "price": 208895,
+          "price": 260500,
           "time": "1 mes",
           "note": ""
         }
@@ -251,13 +251,13 @@
       "options": [
         {
           "label": "Común",
-          "price": 147755,
+          "price": 184000,
           "time": "2 meses",
           "note": ""
         },
         {
           "label": "Urgente",
-          "price": 208895,
+          "price": 260500,
           "time": "1 mes",
           "note": ""
         }
@@ -274,13 +274,13 @@
       "options": [
         {
           "label": "Común",
-          "price": 173230,
+          "price": 216000,
           "time": "2 meses",
           "note": ""
         },
         {
           "label": "Urgente",
-          "price": 244560,
+          "price": 304500,
           "time": "1 mes",
           "note": ""
         }
@@ -297,13 +297,13 @@
       "options": [
         {
           "label": "Común",
-          "price": 224180,
+          "price": 279500,
           "time": "2 meses",
           "note": ""
         },
         {
           "label": "Urgente",
-          "price": 326080,
+          "price": 406000,
           "time": "1 mes",
           "note": ""
         }
@@ -330,13 +330,13 @@
       "options": [
         {
           "label": "Común",
-          "price": 48912,
+          "price": 61000,
           "time": "10–12 días",
           "note": ""
         },
         {
           "label": "Urgente",
-          "price": 89672,
+          "price": 112000,
           "time": "4–6 días",
           "note": ""
         }
@@ -363,13 +363,13 @@
       "options": [
         {
           "label": "Común",
-          "price": 137565,
+          "price": 171500,
           "time": "30–40 días",
           "note": ""
         },
         {
           "label": "Urgente",
-          "price": 239465,
+          "price": 298500,
           "time": "12–15 días",
           "note": ""
         }
@@ -379,7 +379,7 @@
       "extras": [
         {
           "label": "Juzgado de otra jurisdicción: visado del 0,4% del capital; mínimo de referencia",
-          "price": 75940,
+          "price": 79000,
           "percent": 0.4
         }
       ]
@@ -392,13 +392,13 @@
       "options": [
         {
           "label": "Común",
-          "price": 137565,
+          "price": 171500,
           "time": "30–40 días",
           "note": ""
         },
         {
           "label": "Urgente",
-          "price": 239465,
+          "price": 298500,
           "time": "12–15 días",
           "note": ""
         }
@@ -408,7 +408,7 @@
       "extras": [
         {
           "label": "Juzgado de otra jurisdicción: visado del 0,2% del capital; mínimo de referencia",
-          "price": 75940,
+          "price": 79000,
           "percent": 0.2
         }
       ]
@@ -421,13 +421,13 @@
       "options": [
         {
           "label": "Común",
-          "price": 183420,
+          "price": 228500,
           "time": "30–40 días",
           "note": ""
         },
         {
           "label": "Urgente",
-          "price": 285320,
+          "price": 355500,
           "time": "12–15 días",
           "note": ""
         }
@@ -448,13 +448,13 @@
       "options": [
         {
           "label": "Común",
-          "price": 234370,
+          "price": 292000,
           "time": "30–40 días",
           "note": ""
         },
         {
           "label": "Urgente",
-          "price": 356650,
+          "price": 444000,
           "time": "12–15 días",
           "note": ""
         }
@@ -475,13 +475,13 @@
       "options": [
         {
           "label": "Común",
-          "price": 48912,
+          "price": 61000,
           "time": "10–12 días",
           "note": ""
         },
         {
           "label": "Urgente",
-          "price": 89672,
+          "price": 112000,
           "time": "4–6 días",
           "note": ""
         }
@@ -498,7 +498,7 @@
       "options": [
         {
           "label": "Estándar",
-          "price": 35665,
+          "price": 44500,
           "time": "10–12 días",
           "note": ""
         }
@@ -515,7 +515,7 @@
       "options": [
         {
           "label": "Estándar",
-          "price": 9171,
+          "price": 11500,
           "time": "2–3 días",
           "note": ""
         }
@@ -532,7 +532,7 @@
       "options": [
         {
           "label": "Estándar",
-          "price": 10190,
+          "price": 13000,
           "time": "2–3 días",
           "note": ""
         }
@@ -549,7 +549,7 @@
       "options": [
         {
           "label": "Estándar",
-          "price": 11209,
+          "price": 14000,
           "time": "3–4 días",
           "note": ""
         }
@@ -566,7 +566,7 @@
       "options": [
         {
           "label": "Estándar",
-          "price": 5095,
+          "price": 6500,
           "time": "2 días",
           "note": ""
         }
@@ -583,7 +583,7 @@
       "options": [
         {
           "label": "Estándar",
-          "price": 11209,
+          "price": 14000,
           "time": "2–3 días",
           "note": ""
         }
@@ -600,7 +600,7 @@
       "options": [
         {
           "label": "Estándar",
-          "price": 16304,
+          "price": 20500,
           "time": "2–3 días",
           "note": ""
         }
@@ -617,7 +617,7 @@
       "options": [
         {
           "label": "Estándar",
-          "price": 10190,
+          "price": 13000,
           "time": "2–3 días",
           "note": ""
         }
@@ -634,7 +634,7 @@
       "options": [
         {
           "label": "Estándar",
-          "price": 61140,
+          "price": 76500,
           "time": "4–5 días",
           "note": ""
         }
@@ -651,19 +651,19 @@
       "options": [
         {
           "label": "Común",
-          "price": 20380,
+          "price": 25500,
           "time": "10–15 días",
           "note": ""
         },
         {
           "label": "Urgente",
-          "price": 37703,
+          "price": 47000,
           "time": "2–4 días",
           "note": ""
         },
         {
           "label": "Con búsqueda",
-          "price": 28532,
+          "price": 36000,
           "time": "15–20 días",
           "note": "Para solicitudes sin todos los datos."
         }
@@ -680,19 +680,19 @@
       "options": [
         {
           "label": "Común",
-          "price": 20380,
+          "price": 25500,
           "time": "10–15 días",
           "note": ""
         },
         {
           "label": "Urgente",
-          "price": 37703,
+          "price": 47000,
           "time": "2–4 días",
           "note": ""
         },
         {
           "label": "Con búsqueda",
-          "price": 28532,
+          "price": 36000,
           "time": "15–20 días",
           "note": "Para solicitudes sin todos los datos."
         }
@@ -709,19 +709,19 @@
       "options": [
         {
           "label": "Común",
-          "price": 20380,
+          "price": 25500,
           "time": "10–15 días",
           "note": ""
         },
         {
           "label": "Urgente",
-          "price": 37703,
+          "price": 47000,
           "time": "2–4 días",
           "note": ""
         },
         {
           "label": "Con búsqueda",
-          "price": 28532,
+          "price": 36000,
           "time": "15–20 días",
           "note": "Para solicitudes sin todos los datos."
         }
@@ -738,13 +738,13 @@
       "options": [
         {
           "label": "Solicitar acta",
-          "price": 27513,
+          "price": 34500,
           "time": "8–10 días",
           "note": "Con los datos completos."
         },
         {
           "label": "Servicio de búsqueda",
-          "price": 20380,
+          "price": 25500,
           "time": "15–30 días",
           "note": "Solo búsqueda; la solicitud del acta se cotiza por separado."
         }
@@ -761,13 +761,13 @@
       "options": [
         {
           "label": "Solicitar acta",
-          "price": 27513,
+          "price": 34500,
           "time": "8–10 días",
           "note": "Con los datos completos."
         },
         {
           "label": "Servicio de búsqueda",
-          "price": 20380,
+          "price": 25500,
           "time": "15–30 días",
           "note": "Solo búsqueda; la solicitud del acta se cotiza por separado."
         }
@@ -784,13 +784,13 @@
       "options": [
         {
           "label": "Solicitar acta",
-          "price": 27513,
+          "price": 34500,
           "time": "8–10 días",
           "note": "Con los datos completos."
         },
         {
           "label": "Servicio de búsqueda",
-          "price": 20380,
+          "price": 25500,
           "time": "15–30 días",
           "note": "Solo búsqueda; la solicitud del acta se cotiza por separado."
         }
@@ -807,13 +807,13 @@
       "options": [
         {
           "label": "Oficio de juzgado de CABA",
-          "price": 122280,
+          "price": 152500,
           "time": "20–25 días",
           "note": ""
         },
         {
           "label": "Oficio de otra jurisdicción",
-          "price": 152850,
+          "price": 190500,
           "time": "20–25 días",
           "note": ""
         }
@@ -830,13 +830,13 @@
       "options": [
         {
           "label": "Común",
-          "price": 40760,
+          "price": 51000,
           "time": "15–20 días",
           "note": ""
         },
         {
           "label": "Urgente",
-          "price": 76425,
+          "price": 95500,
           "time": "1–2 días",
           "note": ""
         }
@@ -853,7 +853,7 @@
       "options": [
         {
           "label": "Estándar",
-          "price": 30570,
+          "price": 38500,
           "time": "10–20 días",
           "note": ""
         }
@@ -880,7 +880,7 @@
       "options": [
         {
           "label": "Estándar",
-          "price": 30570,
+          "price": 38500,
           "time": "7–10 días",
           "note": ""
         }
@@ -897,7 +897,7 @@
       "options": [
         {
           "label": "Estándar",
-          "price": 30570,
+          "price": 38500,
           "time": "7–10 días",
           "note": ""
         }
@@ -914,7 +914,7 @@
       "options": [
         {
           "label": "Estándar",
-          "price": 56045,
+          "price": 70000,
           "time": "10–15 días",
           "note": ""
         }
@@ -931,13 +931,13 @@
       "options": [
         {
           "label": "Común",
-          "price": 377030,
+          "price": 469500,
           "time": "20 días",
           "note": ""
         },
         {
           "label": "Urgente",
-          "price": 519690,
+          "price": 647000,
           "time": "10 días",
           "note": ""
         }
@@ -947,19 +947,19 @@
       "extras": [
         {
           "label": "Cada bloque de 50 fojas adicionales, a partir de 30: común",
-          "price": 23131
+          "price": 24000
         },
         {
           "label": "Cada bloque de 50 fojas adicionales, a partir de 30: urgente",
-          "price": 36786
+          "price": 38500
         },
         {
           "label": "Protocolo en delegación Chorroarín",
-          "price": 32200
+          "price": 33500
         },
         {
           "label": "Legalización para otra jurisdicción",
-          "price": 81520
+          "price": 85000
         },
         {
           "label": "La inscripción registral del testimonio se presupuesta por separado."
@@ -974,7 +974,7 @@
       "options": [
         {
           "label": "Estándar",
-          "price": 343403,
+          "price": 427500,
           "time": "20 días",
           "note": ""
         }
@@ -984,11 +984,11 @@
       "extras": [
         {
           "label": "Protocolo en delegación Chorroarín",
-          "price": 32200
+          "price": 33500
         },
         {
           "label": "Legalización para otra jurisdicción",
-          "price": 81520
+          "price": 85000
         },
         {
           "label": "La inscripción registral del testimonio se presupuesta por separado."
@@ -1003,13 +1003,13 @@
       "options": [
         {
           "label": "Con todos los datos",
-          "price": 163040,
+          "price": 203000,
           "time": "10–15 días",
           "note": ""
         },
         {
           "label": "Sin todos los datos",
-          "price": 188515,
+          "price": 235000,
           "time": "15–20 días",
           "note": ""
         }
@@ -1026,13 +1026,13 @@
       "options": [
         {
           "label": "Con todos los datos",
-          "price": 163040,
+          "price": 203000,
           "time": "15–20 días",
           "note": ""
         },
         {
           "label": "Sin todos los datos",
-          "price": 188515,
+          "price": 235000,
           "time": "20–25 días",
           "note": ""
         }
@@ -1049,7 +1049,7 @@
       "options": [
         {
           "label": "Estándar",
-          "price": 81520,
+          "price": 101500,
           "time": "20–25 días",
           "note": ""
         }
@@ -1066,7 +1066,7 @@
       "options": [
         {
           "label": "Estándar",
-          "price": 16304,
+          "price": 20500,
           "time": "2–3 días",
           "note": ""
         }
@@ -1083,7 +1083,7 @@
       "options": [
         {
           "label": "Estándar",
-          "price": 16304,
+          "price": 20500,
           "time": "2–3 días",
           "note": ""
         }
@@ -1100,7 +1100,7 @@
       "options": [
         {
           "label": "Estándar",
-          "price": 16304,
+          "price": 20500,
           "time": "2–3 días",
           "note": ""
         }
@@ -1117,7 +1117,7 @@
       "options": [
         {
           "label": "Estándar",
-          "price": 17323,
+          "price": 22000,
           "time": "2–3 días",
           "note": ""
         }
@@ -1144,7 +1144,7 @@
       "options": [
         {
           "label": "Estándar",
-          "price": 28532,
+          "price": 36000,
           "time": "15–20 días",
           "note": ""
         }
@@ -1161,7 +1161,7 @@
       "options": [
         {
           "label": "Estándar",
-          "price": 27513,
+          "price": 34500,
           "time": "1 día",
           "note": ""
         }
@@ -1178,7 +1178,7 @@
       "options": [
         {
           "label": "Estándar",
-          "price": 27513,
+          "price": 34500,
           "time": "1 día",
           "note": ""
         }
@@ -1188,7 +1188,7 @@
       "extras": []
     }
   ],
-  "factor": 1.019,
-  "ipcMonth": "2026-09",
-  "verifiedAt": "2026-10-26"
+  "factor": 1.0570392699999998,
+  "ipcMonth": "2026-11",
+  "verifiedAt": "2026-12-15"
 }

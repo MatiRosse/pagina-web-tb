@@ -10,6 +10,8 @@ for (const id of [...excluded, ...availability.pendingServiceIds]) {
 }
 // A blank decision preserves the existing listing until the user decides.
 const services = base.services.filter(service => !excluded.has(service.id));
+// Aumento único de las modalidades sobre la referencia original, sin adicionales.
+const baseIncreasePercent = 20;
 
 export const IPC_URL = 'https://api.bcra.gob.ar/estadisticas/v4.0/Monetarias/27';
 const publishedIPCUrl = 'https://tbabogados.com.ar/data/tramites-ipc.json';
@@ -43,8 +45,20 @@ export function priceSnapshot(ipc) {
     if (!Number.isFinite(ipc[i].rate) || ipc[i].rate <= -100 || ipc[i].rate > 100 || (i>0 && ipc[i].month !== nextMonth(ipc[i-1].month))) throw new Error('IPC incompleto o inválido');
     if (i>0) factor *= 1 + ipc[i].rate/100;
   }
-  const amount = price => Math.round(price * factor / base.rounding) * base.rounding;
-  return {...base, factor, ipcMonth:ipc.at(-1).month, services:services.map(service => ({...service, options:service.options.map(o=>({...o,price:amount(o.price)})), extras:service.extras.map(e=>({...e,...(e.price===undefined?{}:{price:amount(e.price)})}))}))};
+  function amount(price, increasePercent = 0) {
+    const units = price * (100 + increasePercent) * factor / (100 * base.rounding);
+    // Un múltiplo exacto no debe subir otro escalón por error de coma flotante.
+    const tolerance = Number.EPSILON * units * (ipc.length + 2);
+    return Math.ceil(units - tolerance) * base.rounding;
+  }
+  return {
+    ...base, factor, ipcMonth: ipc.at(-1).month,
+    services: services.map(service => ({
+      ...service,
+      options: service.options.map(o => ({...o, price: amount(o.price, baseIncreasePercent)})),
+      extras: service.extras.map(e => e.price === undefined ? {...e} : {...e, price: amount(e.price)})
+    }))
+  };
 }
 export async function fetchIPC(fetcher = fetch, now = new Date()) {
   const url = `${IPC_URL}?Desde=${base.baseMonth}-01&Limit=1000`;
