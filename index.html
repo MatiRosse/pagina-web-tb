@@ -530,9 +530,128 @@ html[lang="pt-BR"] #hero-carousel .carousel-slide > p {
     color: #333333;
 }
 
-/* Image overlay for hero */
-.hero-overlay {
-    background: linear-gradient(135deg, rgba(51, 51, 51, 0.95) 0%, rgba(51, 51, 51, 0.85) 50%, rgba(51, 51, 51, 0.95) 100%);
+/* Anchor the illustration to the content, even on very wide screens. */
+#home-hero-section {
+    background: #2e2e2e;
+    overflow: clip;
+    padding-block: 9rem 4rem;
+}
+
+#home-hero-section > .max-w-7xl::before {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    width: 27.5%;
+    aspect-ratio: 2 / 3;
+    left: 40.5%;
+    top: -3rem;
+    background: #2e2e2e url("./assets/img/dama-justicia.webp") center / contain no-repeat;
+    background-blend-mode: screen;
+    opacity: .29;
+    mask-image: linear-gradient(black 32%, transparent 92%);
+}
+
+#home-hero-section .grid {
+    position: relative;
+}
+
+#home-hero-section .lcp-hero-title {
+    font-size: min(5vw, 4rem);
+    line-height: 1.12;
+}
+
+#home-hero-section .lcp-hero-amp {
+    font-size: .86em;
+}
+
+#home-hero-section .lcp-hero-title + p {
+    color: #b9bbc0;
+    max-width: 30em;
+}
+
+@media (min-width: 1024px) {
+    #home-hero-section #hero-carousel {
+        max-width: min(32vw, 24rem);
+        padding-inline: clamp(1.25rem, 8vw - 4.375rem, 2rem);
+    }
+
+    html[lang="pt-BR"] #home-hero-section .lcp-hero-line:first-child {
+        font-size: .68em;
+    }
+}
+
+@media (max-width: 1023px) {
+    #home-hero-section {
+        padding-top: 7rem;
+    }
+
+    #home-hero-section > .max-w-7xl::before {
+        width: 40%;
+        left: 60%;
+        top: 0;
+        opacity: .36;
+        mask-image: linear-gradient(black 30%, transparent 77%);
+    }
+
+    #home-hero-section .lcp-hero-title {
+        font-size: 6.5vw;
+        max-width: 62%;
+    }
+
+    #home-hero-section .lcp-hero-title + p {
+        max-width: 79%;
+    }
+}
+
+@media (max-width: 639px) {
+    #home-hero-section {
+        padding-top: 6.5rem;
+    }
+
+    #home-hero-section > .max-w-7xl::before {
+        width: 57%;
+        left: 43%;
+        top: 1.1rem;
+        opacity: .48;
+        mask-image: linear-gradient(black 24%, transparent 88%);
+    }
+
+    #home-hero-section .grid {
+        gap: 2rem;
+    }
+
+    #home-hero-section .grid > div:first-child > .text-gold {
+        font-size: clamp(.6875rem, 3.1vw, .875rem);
+        margin-bottom: 23vw;
+    }
+
+    #home-hero-section .lcp-hero-title {
+        font-size: 10.5vw;
+        max-width: 70%;
+    }
+
+    #home-hero-section .lcp-hero-line:first-child {
+        font-size: .82em;
+    }
+
+    #home-hero-section .lcp-hero-title + p {
+        max-width: 100%;
+        font-size: 1rem;
+        line-height: 1.55;
+        margin-bottom: 1.5rem;
+    }
+
+    #home-hero-section .hero-actions {
+        flex-flow: row wrap;
+        gap: .75rem;
+    }
+
+    #home-hero-section .hero-actions > * {
+        justify-content: center;
+        flex-grow: 1;
+        padding-inline: .75rem;
+        font-size: clamp(.875rem, 4vw, 1rem);
+    }
 }
 
 /* Critical LCP styles: ensure hero title paints correctly before full Tailwind CSS is applied */
@@ -577,8 +696,8 @@ html[lang="pt-BR"] #hero-carousel .carousel-slide > p {
 
     #home-hero-section .hero-actions > * {
         min-width: 0;
-        padding-left: clamp(0.75rem, 1.6vw, 2rem);
-        padding-right: clamp(0.75rem, 1.6vw, 2rem);
+        padding-left: clamp(0.75rem, 1.5vw, 1.25rem);
+        padding-right: clamp(0.75rem, 1.5vw, 1.25rem);
         font-size: clamp(0.875rem, 1.4vw, 1.125rem);
     }
 }
@@ -1491,10 +1610,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <section class="view-section active" id="view-home">
             <!-- Hero Section -->
             <div class="relative min-h-[90vh] flex items-center justify-center pt-20" id="home-hero-section">
-                <!-- Background mock (dark color + slight noise/gradient) -->
-                <div class="absolute inset-0 bg-darkblue-900 overflow-hidden">
-                    <div class="hero-overlay absolute inset-0"></div>
-                </div>
                 <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
                         <!-- Text Content -->
