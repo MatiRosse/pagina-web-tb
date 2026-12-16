@@ -12,6 +12,10 @@
   const more = document.querySelector('#tramites-more');
   const reset = document.querySelector('#tramites-reset');
   const normalize = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  const lang = document.documentElement.lang;
+  const words = lang === 'en' ? ['service found','services found','showing','Show more services','left']
+    : lang === 'pt-BR' ? ['serviço encontrado','serviços encontrados','mostrando','Ver mais serviços','restantes']
+    : ['trámite encontrado','trámites encontrados','mostrando','Ver más trámites','restantes'];
   let category = 'todos';
   let limit = 9;
   const params = new URLSearchParams(location.search);
@@ -23,14 +27,14 @@
     const terms=normalize(search.value.trim()).split(/\s+/).filter(Boolean);
     let matches=cards.filter(card => (category==='todos'||card.dataset.category===category) && (!jurisdiction.value||card.dataset.jurisdiction===jurisdiction.value) && terms.every(term=>card.searchText.includes(term)));
     if(sort.value==='precio') matches.sort((a,b)=>Number(a.dataset.price)-Number(b.dataset.price));
-    if(sort.value==='nombre') matches.sort((a,b)=>a.dataset.title.localeCompare(b.dataset.title,'es'));
+    if(sort.value==='nombre') matches.sort((a,b)=>a.dataset.title.localeCompare(b.dataset.title,lang));
     cards.forEach(card=>{card.hidden=true;});
     matches.forEach((card,i)=>{card.hidden=i>=limit;grid.append(card);});
     buttons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.category===category)));
-    count.textContent=`${matches.length} ${matches.length===1?'trámite encontrado':'trámites encontrados'}${matches.length>limit?` · mostrando ${limit}`:''}`;
+    count.textContent=`${matches.length} ${words[matches.length===1?0:1]}${matches.length>limit?` · ${words[2]} ${limit}`:''}`;
     empty.hidden=matches.length!==0;
     more.hidden=matches.length<=limit;
-    more.textContent=`Ver más trámites (${Math.max(0,matches.length-limit)} restantes)`;
+    more.textContent=`${words[3]} (${Math.max(0,matches.length-limit)} ${words[4]})`;
     reset.hidden=!(terms.length||category!=='todos'||jurisdiction.value||sort.value!=='relevancia');
   }
   form.addEventListener('submit',event=>event.preventDefault());

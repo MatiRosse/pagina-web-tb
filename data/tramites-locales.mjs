@@ -1,0 +1,193 @@
+// English and Brazilian Portuguese. Service entries alternate title and description.
+const labels = {
+  "Partidas y Registro Civil": ["Certificates and civil records", "Certidões e registro civil"],
+  "Apostillas y legalizaciones": ["Apostilles and legalizations", "Apostilas e legalizações"],
+  "Informes de inmuebles": ["Property reports", "Consultas de imóveis"],
+  "Catastro, ARBA y AGIP": ["Land records, ARBA and AGIP", "Cadastro, ARBA e AGIP"],
+  "Escrituras y testamentos": ["Deeds and wills", "Escrituras e testamentos"],
+  "Automotor": ["Vehicles", "Veículos"],
+  "Cédulas y oficios": ["Court notices and requests", "Notificações e ofícios"],
+  "Informes personales": ["Personal records", "Relatórios pessoais"],
+  "CABA": ["City of Buenos Aires (CABA)", "Cidade de Buenos Aires (CABA)"],
+  "Provincia de Buenos Aires": ["Province of Buenos Aires", "Província de Buenos Aires"],
+  "Nacional": ["Nationwide", "Nacional"],
+  "Común": ["Regular", "Normal"],
+  "Urgente": ["Expedited", "Urgente"],
+  "Estándar": ["Standard", "Padrão"],
+  "Con búsqueda": ["With record search", "Com busca"],
+  "Solicitar acta": ["Certificate request", "Pedido de certidão"],
+  "Servicio de búsqueda": ["Record search only", "Apenas busca"],
+  "Oficio de juzgado de CABA": ["Court request from Buenos Aires City", "Ofício de juízo da cidade de Buenos Aires"],
+  "Oficio de otra jurisdicción": ["Court request from another jurisdiction", "Ofício de outra jurisdição"],
+  "Con todos los datos": ["With full details", "Com todos os dados"],
+  "Sin todos los datos": ["With incomplete details", "Com dados incompletos"],
+  "Para solicitudes sin todos los datos.": ["For requests with missing details.", "Para pedidos com dados incompletos."],
+  "Con los datos completos.": ["All details provided.", "Com os dados completos."],
+  "Solo búsqueda; la solicitud del acta se cotiza por separado.": ["Search only. The certificate is quoted separately.", "Apenas busca. O pedido da certidão é orçado à parte."],
+  "Adicional sobre el monto de la medida": ["Surcharge on the amount of the court order", "Adicional sobre o valor da medida"],
+  "Juzgado de otra jurisdicción: visado del 0,4% del capital; mínimo de referencia": ["Court outside the jurisdiction. Certification fee of 0.4% of the principal, subject to an estimated minimum of", "Juízo de outra jurisdição. Visto de 0,4% do capital, com mínimo de referência de"],
+  "Juzgado de otra jurisdicción: visado del 0,2% del capital; mínimo de referencia": ["Court outside the jurisdiction. Certification fee of 0.2% of the principal, subject to an estimated minimum of", "Juízo de outra jurisdição. Visto de 0,2% do capital, com mínimo de referência de"],
+  "Puede corresponder visado por juzgado de otra jurisdicción; consultar importe.": ["An out-of-jurisdiction court may require certification. Ask us about the fee.", "Pode ser necessário visto para juízo de outra jurisdição. Consulte o valor."],
+  "Cada bloque de 50 fojas adicionales, a partir de 30: común": ["Each additional 50 pages after the first 30, regular service", "Cada bloco de 50 folhas após as primeiras 30, serviço normal"],
+  "Cada bloque de 50 fojas adicionales, a partir de 30: urgente": ["Each additional 50 pages after the first 30, expedited service", "Cada bloco de 50 folhas após as primeiras 30, serviço urgente"],
+  "Protocolo en delegación Chorroarín": ["Records held at the Chorroarín branch", "Protocolo na unidade Chorroarín"],
+  "Legalización para otra jurisdicción": ["Legalization for another jurisdiction", "Legalização para outra jurisdição"],
+  "La inscripción registral del testimonio se presupuesta por separado.": ["Registration of the certified copy is quoted separately.", "O registro da via autenticada é orçado à parte."],
+  "Solicitud de partida": ["Certificate request", "Pedido de certidão"],
+  "Desde": ["From", "A partir de"],
+  "Precio base": ["Base price", "Preço base"],
+  "Búsqueda sin datos: servicio separado": ["A search for missing details is a separate service", "A busca de dados faltantes é um serviço à parte"],
+  "A cotizar": ["Request a quote", "Sob consulta"],
+  "Presupuesto según tu documentación": ["Based on the documents you provide", "Orçamento conforme a documentação"],
+  "Adicionales y condiciones": ["Additional fees and conditions", "Adicionais e condições"],
+  "Ver modalidades y detalles": ["See options and details", "Ver opções e detalhes"],
+  "Ver plazo y detalles": ["See timing and details", "Ver prazo e detalhes"],
+  "Consultar este trámite": ["Ask about this service", "Consultar este serviço"],
+  "Hola, quiero consultar por un trámite de documentos.": ["Hello, I’d like to ask about obtaining a document in Argentina.", "Olá, gostaria de consultar sobre um documento na Argentina."],
+  "Trámites de documentos y precios": ["Document services and prices", "Serviços de documentação e preços"],
+  "Gestión de trámites de documentos": ["Argentine document services", "Serviços de documentação na Argentina"],
+  "Equipo de TB Abogados": ["The TB Abogados team", "Equipe do TB Abogados"],
+  "Ir al contenido": ["Skip to content", "Ir para o conteúdo"],
+  "Gestión documental · TB Abogados": ["Document services · TB Abogados", "Serviços de documentação · TB Abogados"],
+  "Trámites de documentos": ["Argentine documents", "Documentos argentinos"],
+  "Partidas, apostillas, informes y más. Encontrá el trámite que necesitás y conocé su precio.": ["Get Argentine certificates, apostilles and registry reports from abroad. Compare options and prices in US dollars.", "Solicite certidões, apostilas e relatórios na Argentina mesmo estando no exterior. Compare opções e preços em dólares americanos."],
+  "Buscar mi trámite": ["Find a document", "Buscar documento"],
+  "Consultar por WhatsApp": ["Ask on WhatsApp", "Falar pelo WhatsApp"],
+  "Toda Argentina": ["Across Argentina", "Em toda a Argentina"],
+  "Precios por modalidad": ["Prices in USD", "Preços em USD"],
+  "Consulta desde donde estés": ["Remote assistance", "Atendimento a distância"],
+  "Necesito una partida": ["Civil records", "Certidões"],
+  "Nacimiento, matrimonio o defunción": ["Birth, marriage or death certificates", "Nascimento, casamento ou óbito"],
+  "Un documento para el exterior": ["Documents for use abroad", "Documentos para o exterior"],
+  "Información de un inmueble": ["Property records", "Informações sobre imóveis"],
+  "Dominio, inhibición y titularidad": ["Title, restrictions and ownership", "Matrícula, restrições e titularidade"],
+  "Encontrá lo que necesitás": ["Find your document", "Encontre seu documento"],
+  "Trámites y precios": ["Services and prices", "Serviços e preços"],
+  "Elegí el documento y la jurisdicción donde se realiza el trámite.": ["Choose the document and the jurisdiction where it is issued.", "Escolha o documento e a jurisdição responsável pela emissão."],
+  "Buscar trámites de documentos": ["Search document services", "Pesquisar serviços de documentação"],
+  "¿Qué documento necesitás?": ["Which document do you need?", "Qual documento você precisa?"],
+  "Ej.: nacimiento, apostilla, dominio…": ["Birth certificate, apostille, title…", "Nascimento, apostila, matrícula…"],
+  "Jurisdicción del trámite": ["Issuing jurisdiction", "Jurisdição"],
+  "Todas las jurisdicciones": ["All jurisdictions", "Todas as jurisdições"],
+  "Ordenar por": ["Sort by", "Ordenar por"],
+  "Más consultados": ["Most requested", "Mais procurados"],
+  "Menor precio base": ["Lowest base price", "Menor preço base"],
+  "Nombre: A a Z": ["Name, A to Z", "Nome, A a Z"],
+  "Filtrar por categoría": ["Filter by category", "Filtrar por categoria"],
+  "Todos": ["All", "Todos"],
+  "Podés recorrer el catálogo completo y consultar cualquier trámite por WhatsApp. Para utilizar el buscador, habilitá JavaScript en tu navegador.": ["Browse all services or contact us on WhatsApp. Enable JavaScript to search.", "Consulte o catálogo completo ou fale conosco pelo WhatsApp. Ative o JavaScript para pesquisar."],
+  "trámites disponibles": ["services available", "serviços disponíveis"],
+  "Limpiar filtros": ["Clear filters", "Limpar filtros"],
+  "No encontramos ese trámite": ["No matching services", "Nenhum serviço encontrado"],
+  "Probá con otra palabra o consultanos. Te ayudamos a identificar el documento.": ["Try another search or ask us to help you identify the document.", "Tente outra palavra ou peça ajuda para identificar o documento."],
+  "Ver más trámites": ["Show more services", "Ver mais serviços"],
+  "Condiciones de los precios": ["Pricing information", "Condições dos preços"],
+  "Precios en pesos argentinos (ARS).": ["Prices in US dollars (USD).", "Preços em dólares americanos (USD)."],
+  "Son importes orientativos por modalidad. Revisá los detalles para conocer adicionales, búsquedas o gastos especiales. Antes de iniciar confirmamos el presupuesto final. Los plazos en días son hábiles, estimados y sujetos al organismo.": ["Prices are estimates. Check each option for search fees and other charges. We confirm the final quote before we begin. Times are estimates set by the issuing authority. Days are business days.", "Os valores são estimativas. Confira as taxas de busca e outros adicionais em cada opção. Confirmamos o orçamento final antes de iniciar. Os prazos são estimados, dependem do órgão responsável e consideram dias úteis."],
+  "De la consulta al documento": ["From inquiry to delivery", "Da consulta à entrega"],
+  "Lo resolvemos en tres pasos": ["How it works", "Como funciona"],
+  "Una gestión clara desde el primer mensaje.": ["Three steps to get your document.", "Três passos para obter seu documento."],
+  "01 · ELEGÍ": ["01 · CHOOSE", "01 · ESCOLHA"],
+  "Encontrá tu trámite": ["Find your service", "Encontre o serviço"],
+  "Buscá por nombre o categoría. Elegí la jurisdicción y revisá las modalidades y sus precios.": ["Search by name or category. Select the jurisdiction and compare options and prices.", "Busque por nome ou categoria. Selecione a jurisdição e compare as opções e os preços."],
+  "02 · CONSULTÁ": ["02 · ASK", "02 · CONSULTE"],
+  "Confirmamos el alcance": ["Confirm the details", "Confirme os detalhes"],
+  "Contanos qué necesitás. Revisamos los datos y te confirmamos requisitos, presupuesto y forma de entrega.": ["Tell us what you need. We’ll confirm the requirements, price and delivery method.", "Conte o que precisa. Confirmamos os requisitos, o orçamento e a forma de entrega."],
+  "03 · DELEGÁ": ["03 · AUTHORIZE", "03 · AUTORIZE"],
+  "Nos ocupamos de la gestión": ["We handle the paperwork", "Cuidamos do pedido"],
+  "Con la documentación y el presupuesto acordados, iniciamos el trámite y te acompañamos hasta su entrega.": ["Once we have the documents and you approve the quote, we handle the request through to delivery.", "Com a documentação em mãos e o orçamento aprovado, cuidamos do pedido até a entrega."],
+  "Hablemos de tu trámite": ["Contact us", "Fale conosco"],
+  "¿No sabés qué documento pedir?": ["Unsure which document to request?", "Em dúvida sobre qual documento pedir?"],
+  "Contanos para qué lo necesitás y dónde vas a presentarlo. Te ayudamos a encontrar el trámite y a definir los próximos pasos.": ["Tell us what the document is for and where you’ll submit it. We’ll help you choose the right service and explain the next steps.", "Conte para que precisa do documento e onde vai apresentá-lo. Ajudamos a identificar o serviço e os próximos passos."],
+  "Escribir por WhatsApp": ["Message us on WhatsApp", "Enviar mensagem pelo WhatsApp"],
+  "Llamar al estudio": ["Call our office", "Ligar para o escritório"],
+  "Un estudio que te acompaña": ["Our office in Buenos Aires", "Nosso escritório em Buenos Aires"],
+  "Consultas a distancia y atención presencial con coordinación previa.": ["Remote consultations and in-person meetings by appointment.", "Consultas a distância e atendimento presencial com hora marcada."],
+  "Conocé a nuestro equipo →": ["Meet our team →", "Conheça nossa equipe →"],
+  "¿Tu documento necesita traducción?": ["Need a translation?", "Seu documento precisa de tradução?"],
+  "Conocé nuestras traducciones públicas inglés-español.": ["Explore our sworn translations between English and Spanish.", "Conheça nossas traduções juramentadas entre inglês e espanhol."],
+  "Ver traducciones": ["View translations", "Ver traduções"],
+  "Consultar un trámite": ["Ask about a document", "Consultar um documento"]
+};
+const records = {
+  "dominio-inmueble": ["Property title report", "Check the registered owner and any entries affecting the property.", "Relatório de matrícula do imóvel", "Consulte o proprietário e as averbações que constam no registro do imóvel."],
+  "inhibicion": ["Report on restrictions on asset transfers", "Check whether a person is subject to a registered restriction on disposing of assets.", "Certidão de indisponibilidade de bens", "Confira se há restrições registradas que impeçam uma pessoa de dispor dos seus bens."],
+  "titularidad": ["Property ownership search", "Find out whether someone owns real estate in the selected jurisdiction.", "Pesquisa de imóveis por titular", "Descubra se uma pessoa tem imóveis registrados na jurisdição escolhida."],
+  "busqueda-inmueble": ["Property registration search", "Find the registration details for a property.", "Busca de registro de imóvel", "Localize os dados de registro de um imóvel."],
+  "consorcio": ["Condominium ownership report", "Identify the registered owners of the units in a building.", "Relatório de proprietários do condomínio", "Consulte os titulares das unidades de um edifício."],
+  "frecuencia": ["Recent title inquiries", "Check how often title reports have been requested recently for a property.", "Histórico de consultas à matrícula", "Consulte os pedidos recentes de relatórios sobre a titularidade do imóvel."],
+  "garantia-alquiler": ["Rental guarantee reports", "Get a quote for the reports required by your lease.", "Relatórios para garantia de aluguel", "Peça um orçamento para os documentos exigidos pelo contrato de locação."],
+  "inscripcion-cautelar": ["Registration or extension of a court order", "Record an attachment, a restriction on asset transfers or another interim measure.", "Registro ou ampliação de medida cautelar", "Solicite o registro de uma penhora, indisponibilidade de bens ou outra medida judicial."],
+  "levantamiento-cautelar": ["Removal of a registered court order", "Have the lifting of a court restriction recorded in the registry.", "Baixa de medida cautelar", "Solicite a baixa do registro de uma restrição judicial."],
+  "caducidad-cautelar": ["Expiry of a registered court order", "Ask how to have an expired interim measure removed from the register.", "Caducidade de registro de medida cautelar", "Consulte como solicitar a baixa de uma medida cautelar cujo registro venceu."],
+  "caducidad-hipoteca": ["Expiry of a mortgage registration", "Find out which documents you need to record the expiry of a mortgage entry.", "Caducidade de registro de hipoteca", "Confira os documentos necessários para formalizar a caducidade do registro da hipoteca."],
+  "declaratoria": ["Registration of a declaration of heirs", "Get a quote based on the probate case, the assets and the jurisdiction.", "Registro da declaração de herdeiros", "Peça um orçamento conforme o processo, os bens e a jurisdição."],
+  "cesiones": ["Report on assignments of rights", "Check assignments of rights registered in a person’s name.", "Relatório de cessões de direitos", "Consulte as cessões de direitos registradas em nome de uma pessoa."],
+  "busqueda-dominio": ["Property search and title report", "Locate the registration entry and obtain the title report.", "Busca de matrícula e relatório de titularidade", "Localize a matrícula e obtenha o relatório de titularidade do imóvel."],
+  "partida-abl": ["ABL property tax account number", "Identify the property’s tax account with AGIP.", "Número de inscrição do imóvel no ABL", "Identifique a inscrição do imóvel junto à AGIP."],
+  "valuacion-caba": ["Certificate of assessed property value", "Obtain the property valuation used by AGIP for tax purposes.", "Certidão de valor venal", "Obtenha o valor do imóvel para fins fiscais junto à AGIP."],
+  "deuda-caba": ["Property tax clearance certificate", "Request an ABL tax clearance certificate from AGIP.", "Certidão negativa de débitos de ABL", "Solicite à AGIP a certidão de inexistência de débitos de ABL."],
+  "vir": ["Reference property value report (VIR)", "Check the official reference value of the property.", "Relatório de valor imobiliário de referência (VIR)", "Consulte o valor de referência do imóvel."],
+  "plancheta": ["ARBA cadastral map and parcel number", "Locate the city block and identify the tax registration number of the lot.", "Planta cadastral e inscrição na ARBA", "Identifique a quadra e o número de inscrição do terreno."],
+  "valuacion-pba": ["ARBA property tax valuation", "Request the assessed value for the current year or previous periods.", "Valor venal do imóvel na ARBA", "Consulte o valor fiscal do ano atual ou de anos anteriores."],
+  "deuda-pba": ["ARBA property tax clearance certificate", "Request confirmation that there are no outstanding property tax debts.", "Certidão negativa de débitos da ARBA", "Peça a certidão de inexistência de débitos do imóvel."],
+  "itgb": ["Gift and inheritance tax return (ITGB)", "Get help preparing the tax return for a transfer of assets without payment.", "Declaração de imposto sobre transmissão gratuita de bens (ITGB)", "Solicite a elaboração da declaração do imposto sobre a transmissão gratuita de bens."],
+  "nacimiento": ["Birth certificate", "Request a copy from the civil registry where the birth was recorded.", "Certidão de nascimento", "Peça uma via ao cartório onde o nascimento foi registrado."],
+  "defuncion": ["Death certificate", "Request a copy from the civil registry where the death was recorded.", "Certidão de óbito", "Peça uma via ao cartório onde o óbito foi registrado."],
+  "matrimonio": ["Marriage certificate", "Request a copy from the civil registry where the marriage was recorded.", "Certidão de casamento", "Peça uma via ao cartório onde o casamento foi registrado."],
+  "divorcio": ["Registration of a divorce", "Have your divorce decree entered on the marriage record.", "Averbação de divórcio", "Solicite a averbação da sentença de divórcio no registro de casamento."],
+  "apostilla": ["Hague apostille", "Prepare your documents for use abroad. We check whether they are eligible before you apply.", "Apostila da Haia", "Prepare seus documentos para uso no exterior. Confirmamos antes se podem ser apostilados."],
+  "legalizacion": ["Legalization by the Ministry of the Interior", "Find out whether your document needs legalization and which format is required.", "Legalização no Ministério do Interior", "Confira se o documento precisa de legalização e qual formato apresentar."],
+  "oficio-registro-civil": ["Court requests to the Civil Registry", "Get a quote based on the court order and the information requested.", "Ofícios ao Registro Civil", "Peça um orçamento para o encaminhamento do ofício conforme a solicitação judicial."],
+  "sucesiones": ["Probate case search", "Check whether probate proceedings have been opened.", "Pesquisa de processos de sucessão", "Verifique se há processos de inventário em andamento."],
+  "quiebras": ["Insolvency and bankruptcy search", "Request a report on commercial insolvency and bankruptcy proceedings.", "Pesquisa de recuperação judicial e falência", "Peça um relatório sobre processos de insolvência e falência."],
+  "renaper": ["Court request to RENAPER", "We handle the court request to the national registry of persons. The fee applies per person.", "Ofício ao RENAPER", "Encaminhamos o ofício judicial ao registro nacional de pessoas. O preço é por pessoa consultada."],
+  "testimonio-particular": ["Second certified copy of a deed or bylaws · Private request", "Obtain a certified copy from the notarial archives.", "Segunda via de escritura ou convenção de condomínio · Particular", "Obtenha uma via autenticada junto ao arquivo de protocolos notariais."],
+  "testimonio-judicial": ["Second certified copy of a deed or bylaws · Court request", "Obtain a certified copy from the notarial archives through a court request.", "Segunda via de escritura ou convenção de condomínio · Ofício judicial", "Solicite a via ao arquivo de protocolos notariais por ofício judicial."],
+  "copia-escritura": ["Plain copy of a deed or condominium bylaws", "Request an uncertified copy using the deed details you have.", "Cópia simples de escritura ou convenção de condomínio", "Solicite uma cópia simples com os dados disponíveis da escritura."],
+  "testamentos": ["Wills Registry report", "Request a search of the relevant register of wills.", "Certidão do Registro de Testamentos", "Peça a pesquisa ao registro de testamentos competente."],
+  "automotor-dominio": ["Vehicle title report", "Check a vehicle’s registration status using its license plate number.", "Relatório de propriedade do veículo", "Consulte a situação do registro do veículo pela placa."],
+  "automotor-inhibicion": ["Vehicle transfer restrictions report", "Check the vehicle registry for restrictions recorded against a person.", "Relatório de restrições à transferência de veículos", "Consulte as restrições em nome de uma pessoa no registro de veículos."],
+  "automotor-titularidad": ["Vehicle ownership search", "Find out whether someone has vehicles registered in their name.", "Pesquisa de veículos por titular", "Confira se uma pessoa tem veículos registrados em seu nome."],
+  "automotor-historico": ["Vehicle ownership history", "Trace the vehicle’s registration and ownership history.", "Histórico de propriedade do veículo", "Consulte o histórico de registro e titularidade do veículo."],
+  "automotor-inscripcion": ["Vehicle registration after inheritance, divorce or other court proceedings", "Get a quote based on the vehicle and the court documents.", "Registro de veículo por sucessão, divórcio ou outra decisão judicial", "Peça um orçamento conforme o veículo e a documentação judicial."],
+  "domicilio-cne": ["Address report from the National Electoral Chamber", "Request address information subject to the agency’s requirements.", "Relatório de endereço da Câmara Nacional Eleitoral", "Solicite os dados de endereço conforme os requisitos do órgão."],
+  "nosis": ["Nosis credit report", "Request a commercial credit report, subject to access requirements.", "Relatório de crédito Nosis", "Solicite um relatório comercial conforme os requisitos de acesso."],
+  "veraz": ["Veraz credit report", "Request a commercial credit report, subject to access requirements.", "Relatório de crédito Veraz", "Solicite um relatório comercial conforme os requisitos de acesso."]
+};
+
+export function translate(lang, text) {
+  if (lang === 'es' || !text) return text;
+  const result = labels[text]?.[lang === 'en' ? 0 : 1];
+  if (!result) throw new Error('Falta traducir: '+text);
+  return result;
+}
+
+export function localizedData(data, lang, convert) {
+  const t = text => translate(lang,text);
+  const mapLabels = obj => Object.fromEntries(Object.entries(obj).map(([k,v])=>[k,t(v)]));
+  const duration = text => {
+    const [n,unit] = text.split(' ');
+    const units = {
+      es:{día:'día hábil',días:'días hábiles',mes:'mes',meses:'meses'},
+      en:{día:'business day',días:'business days',mes:'month',meses:'months'},
+      pt:{día:'dia útil',días:'dias úteis',mes:'mês',meses:'meses'}
+    };
+    const label = units[lang][unit];
+    if (!label) throw new Error('Plazo inválido: '+text);
+    return n+' '+label;
+  };
+  return {
+    categories:mapLabels(data.categories),jurisdictions:mapLabels(data.jurisdictions),
+    services:data.services.map(s=>{
+      const row = records[s.id] || records[s.id.replace(/-(caba|pba)$/,'')];
+      if (!row) throw new Error('Falta traducir '+s.id);
+      const [title,description] = lang==='es' ? [s.title,s.description] : row.slice(lang==='en'?0:2);
+      return {...s,title,description,keywords:[s.title,s.keywords].join(' '),
+        options:s.options.map(o=>({...o,searchOnly:o.label==='Servicio de búsqueda',
+          label:t(o.label),time:duration(o.time),note:t(o.note),price:convert(o.price)})),
+        extras:s.extras.map(e=>({...e,label:t(e.label),price:e.price===undefined?undefined:convert(e.price)}))
+      };
+    })
+  };
+}

@@ -300,7 +300,7 @@ function translate(source, lang) {
   html = html.replace(/url\((['"]?)(?:\.\/)?assets\//g, 'url($1../assets/');
   html = html.replace("window.location.replace('./servicios/calculadoras/')", "window.location.replace('../servicios/calculadoras/')");
 
-  const localized = new Set(['', 'nosotros', 'contacto', 'dra-bulgheroni', 'dr-bulgheroni', 'dra-tassara', 'servicios/marcas']);
+  const localized = new Set(['', 'nosotros', 'contacto', 'dra-bulgheroni', 'dr-bulgheroni', 'dra-tassara', 'servicios/marcas', 'servicios/tramites-documentos']);
   if (lang === 'en') localized.add('servicios/traducciones-publicas');
   html = html.replace(/<a\b[^>]*>/g, tag => {
     if (/\bdata-language=/.test(tag)) return tag;

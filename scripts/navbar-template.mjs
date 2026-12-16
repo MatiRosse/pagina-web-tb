@@ -65,7 +65,7 @@ export const foreignTrademarkGuides = {
   pt: 'pt/guias-juridicos/registrar-marca-argentina/'
 };
 
-const localizedSections = ['nosotros', 'contacto', 'dra-bulgheroni', 'dr-bulgheroni', 'dra-tassara'];
+const localizedSections = ['servicios/tramites-documentos', 'nosotros', 'contacto', 'dra-bulgheroni', 'dr-bulgheroni', 'dra-tassara'];
 
 export function pageLanguage(html) {
   const language = html.match(/<html\b[^>]*\blang="([^"]+)"/i)?.[1].toLowerCase() || 'es';
@@ -110,7 +110,7 @@ export function renderNavbar(page, language = 'es') {
   const currentAttribute = route => route === activeRoute ? ' aria-current="page"' : '';
   const icon = (name, id = '') => `<svg class="tb-nav-icon" viewBox="0 0 24 24"${id ? ` id="${id}"` : ''} aria-hidden="true" focusable="false"><use href="${prefix}assets/img/navbar-icons.svg#${name}"></use></svg>`;
   const flag = lang => `<img class="tb-nav-flag" src="${prefix}assets/img/flags/${languages[lang].flag}.svg" width="22" height="15" alt="" aria-hidden="true">`;
-  const serviceRoute = item => `servicios/${item[0]}/` + (item[0] === 'marcas' && language !== 'es' ? `${language}/` : item[0] === 'traducciones-publicas' && language === 'en' ? 'en/' : '');
+  const serviceRoute = item => `servicios/${item[0]}/` + (['marcas', 'tramites-documentos'].includes(item[0]) && language !== 'es' ? `${language}/` : item[0] === 'traducciones-publicas' && language === 'en' ? 'en/' : '');
   const link = (route, text, classes, iconName = '') => `<a href="${href(route)}" class="${classes}"${currentAttribute(route)}>${iconName ? icon(iconName) : ''}<span>${text}</span></a>`;
   const routes = languageRoutes(page);
   const languageLinks = mobile => Object.keys(languages).map(lang => {

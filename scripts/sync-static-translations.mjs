@@ -374,6 +374,7 @@ function rewriteRelativeReferences(html, sourceFile, targetFile) {
 function localizeInternalReferences(html, targetFile, lang) {
   const targetDir = path.posix.dirname(targetFile);
   const localizablePaths = new Set([
+    'servicios/tramites-documentos',
     'nosotros',
     'contacto',
     'dra-bulgheroni',

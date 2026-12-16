@@ -167,3 +167,54 @@ test('cada consulta abre el WhatsApp vigente con el trámite y la jurisdicción 
     assert.ok(destination.searchParams.get('text')?.includes(context),id);
   }
 });
+
+import {closing,fromAPI,fromTable,updateUSD,validateUSD} from '../scripts/tramites-usd.mjs';
+
+test('se usa exclusivamente el comprador minorista B 9791, sin sustituirlo por el vendedor',async()=>{
+  const sale={idVariable:4,descripcion:'Tipo de Cambio Minorista ($ por USD) Comunicación B 9791 - Promedio vendedor',periodicidad:'D'};
+  const bid={...sale,idVariable:99,descripcion:sale.descripcion.replace('vendedor','comprador')};
+  const rows=results=>Response.json({results});
+  await assert.rejects(fromAPI(async()=>rows([sale])),/inequívoca/);
+  const rate=await fromAPI(async url=>url.includes('/99?')?rows([{idVariable:99,detalle:[{fecha:'2026-12-15',valor:1599.644}]}]):rows([sale,bid]));
+  assert.equal(rate.buy,1599.644);
+  const html='<h1>Dólar estadounidense</h1><table><tr><th>Fecha</th><th>Comprador</th><th>Vendedor</th></tr><tr><td>15-12-2026</td><td>1.599,644</td><td>1.653,984</td></tr></table>';
+  const backup=fromTable(html);
+  assert.deepEqual(backup,{date:'2026-12-15',buy:1599.644,source:closing});
+  assert.throws(()=>fromTable(html.replace('Comprador','Vendedor')));
+  const now=new Date('2026-12-16T15:00:00Z');
+  assert.throws(()=>validateUSD({...backup,buy:0},now));
+  assert.throws(()=>validateUSD({...backup,date:'2026-12-17'},now));
+  const last={...backup,buy:1600,date:'2026-12-16'};
+  const saved=await updateUSD(backup,{now,usePublished:true,fetcher:async url=>url.includes('tbabogados')?Response.json(last):rows([sale]),table:async()=>html});
+  assert.deepEqual(saved,last);
+});
+
+test('EN y PT publican el mismo catálogo en USD a partir de los precios finales argentinos',()=>{
+  const read=path=>fs.readFileSync(new URL('../'+path,import.meta.url),'utf8');
+  const dir='servicios/tramites-documentos/';
+  const {buy,date}=JSON.parse(read(dir+'usd.json'));
+  const {services}=JSON.parse(read('data/tramites-documentos.json'));
+  for (const lang of ['en','pt']) {
+    const html=read(dir+lang+'/index.html');
+    const url='https://tbabogados.com.ar/'+dir+lang+'/';
+    assert.ok(read('sitemap.xml').includes('<loc>'+url+'</loc>'));
+    assert.ok(html.includes('rel="canonical" href="'+url+'"'));
+    assert.equal(html.match(/rel="alternate" hreflang=/g).length,4);
+    assert.ok(html.includes(date));
+    const schema=JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
+    const catalog=schema['@graph'].find(item=>item['@type']==='OfferCatalog').itemListElement;
+    assert.equal(catalog.length,57);
+    for (const s of services) {
+      const item=catalog.find(i=>i.url===url+'#'+s.id);
+      const card=html.split('<article class="doc-card" id="'+s.id+'"')[1].split('</article>')[0];
+      const convert=p=>Math.round(100*p/buy)/100;
+      assert.deepEqual((item.offers||[]).map(o=>[o.priceCurrency,o.price]),s.options.map(o=>['USD',convert(o.price)]));
+      for (const {price} of [...s.options,...s.extras]) {
+        if(price!==undefined) assert.ok(card.includes('USD '+convert(price).toLocaleString(lang,{minimumFractionDigits:2})),s.id);
+      }
+      const main=s.options.filter(o=>o.label!=='Servicio de búsqueda').map(o=>convert(o.price));
+      assert.ok(card.includes('data-price="'+(main.length?Math.min(...main):999999999)+'"'));
+      assert.ok(new URL(card.match(/href="(https:\/\/wa\.me[^"]+)"/)[1]).searchParams.get('text').startsWith(lang==='en'?'Hello,':'Olá,'));
+    }
+  }
+});
