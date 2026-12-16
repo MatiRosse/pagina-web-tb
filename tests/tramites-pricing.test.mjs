@@ -225,6 +225,13 @@ test('las tres versiones ofrecen un chat flotante con acceso directo en el idiom
     for (const id of ['whatsapp-icon','whatsapp-widget','chat-box','chat-input','send-button','msg1','msg2','typing']) {
       assert.equal(html.split('id="'+id+'"').length,2,suffix+id);
     }
+    const home=fs.readFileSync(new URL('../'+suffix+'index.html',import.meta.url),'utf8');
+    for (const id of ['wa-wrapper','whatsapp-widget','chat-profile-img','chat-profile-name','chat-box','msg1','msg2','typing','send-button','whatsapp-icon']) {
+      const pattern=new RegExp('id="'+id+'"[^>]*?\\bstyle="([^"]+)"');
+      assert.equal(html.match(pattern)[1],home.match(pattern)[1],suffix+id);
+    }
+    assert.ok(html.includes(home.match(/@keyframes blink\s*\{[^<]+/)[0].trim()));
+    assert.ok(!html.includes('onclick="abrirWidget()"'));
     const link=new URL(html.match(/id="whatsapp-icon" href="([^"]+)"/)[1]);
     assert.equal(link.origin+link.pathname,'https://wa.me/5491127804770');
     const message=link.searchParams.get('text');
