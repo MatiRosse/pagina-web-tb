@@ -116,6 +116,13 @@
     let currentProfile = null;
     let baselineViewportHeight = window.visualViewport ? window.visualViewport.height : window.innerHeight;
 
+    // Generated pages can provide their own translated inquiry and subject.
+    const pageProfile = widget.dataset.inquiry && widget.dataset.subject && msg2 ? {
+        message: msg2.textContent.trim(),
+        fallback: widget.dataset.inquiry,
+        suggestedSubject: widget.dataset.subject,
+    } : null;
+
     const serviceProfilesBase = [
         {
             matches: ["/servicios/calculadoras/calculadora-sueldo-bruto-a-neto", "/servicios/calculadoras/aguinaldo-calculadora"],
@@ -411,6 +418,7 @@
     }
 
     function resolveCurrentProfile() {
+        if (pageProfile) return pageProfile;
         const path = window.location.pathname.toLowerCase();
 
         for (const profile of serviceProfiles) {
@@ -991,6 +999,25 @@
         }
 
         focusInput();
+    }
+
+    // Leave the direct WhatsApp link usable if the chat script fails to load.
+    if (icon.matches('a[aria-controls="whatsapp-widget"]')) {
+        icon.addEventListener("click", (event) => {
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            abrirWidget();
+            icon.setAttribute("aria-expanded", "true");
+        });
+        const closeChat = () => {
+            cerrarWidget();
+            icon.setAttribute("aria-expanded", "false");
+            icon.focus({preventScroll: true});
+        };
+        widget.querySelector("[data-close-chat]")?.addEventListener("click", closeChat);
+        widget.addEventListener("keydown", (event) => {
+            if (event.key === "Escape") closeChat();
+        });
     }
 
     window.abrirWidget = abrirWidget;

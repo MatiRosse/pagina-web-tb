@@ -43,7 +43,13 @@ const rateInfo = es?'':` <a href="${closing}">${en?'BCRA buying rate':'Câmbio d
 const title = es?'Trámites de documentos, partidas y apostillas | TB Abogados':en?'Argentine Certificates and Apostilles | TB Abogados':'Certidões e Apostilas na Argentina | TB Abogados';
 const description = es?'Partidas, apostillas e informes de dominio en toda Argentina. Buscá tu trámite, compará precios y consultá por WhatsApp con TB Abogados.':en?'Request Argentine birth, marriage and death certificates, Hague apostilles and property reports from abroad. Compare prices in USD and contact TB Abogados.':'Solicite certidões de nascimento, casamento e óbito, apostilas da Haia e relatórios de imóveis na Argentina. Confira preços em USD e fale com o TB Abogados.';
 const whatsapp = text => 'https://wa.me/5491127804770?text='+encodeURIComponent(text);
-const contact = whatsapp(t('Hola, quiero consultar por un trámite de documentos.'));
+const inquiry = t('Hola, quiero consultar por un trámite de documentos.');
+const contact = whatsapp(inquiry);
+const chat = {
+  es: {hello:'¡Hola!', question:'¿Qué documento necesitás?', close:'Cerrar chat', input:'Escribí tu mensaje acá...'},
+  en: {hello:'Hello!', question:'Which document do you need?', close:'Close chat', input:'Type your message here...'},
+  pt: {hello:'Olá!', question:'De qual documento você precisa?', close:'Fechar conversa', input:'Escreva sua mensagem aqui...'}
+}[lang];
 // Inline the shared icon paths so they also render when opened through file://.
 const iconSprite = fs.readFileSync(path.join(root,'assets/img/navbar-icons.svg'),'utf8');
 const icon = name => {
@@ -107,7 +113,7 @@ ${alternate}
 <meta property="og:image" content="https://tbabogados.com.ar/assets/img/socios-abogados-og.jpg"><meta property="og:image:alt" content="${t('Equipo de TB Abogados')}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${title}"><meta name="twitter:description" content="${description}"><meta name="twitter:image" content="https://tbabogados.com.ar/assets/img/socios-abogados-og.jpg">
 <link rel="icon" href="${prefix}assets/img/logotb.ico"><link rel="preload" href="${prefix}assets/fonts/marcas/inter.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="${prefix}assets/fonts/marcas/playfair.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${prefix}css/tailwind-compiled.css"><link rel="stylesheet" href="${prefix}css/tramites-documentos.css">
+<link rel="stylesheet" href="${prefix}css/tailwind-compiled.css"><link rel="stylesheet" href="${prefix}css/tramites-documentos.css?v=20261216-wa">
 <script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script>
 <script>window.dataLayer=window.dataLayer||[];window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});(()=>{let loaded=false;function load(){if(loaded)return;loaded=true;let s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-PWWC3D8D';document.head.append(s)}['pointerdown','touchstart','keydown','scroll'].forEach(e=>window.addEventListener(e,load,{once:true,passive:true}));setTimeout(load,12000)})();</script>
 </head>
@@ -134,6 +140,29 @@ ${renderNavbar(page,lang)}
 </div></main>
 ${sharedFooter}
 <div class="doc-mobile-contact"><a class="doc-btn doc-btn-gold" href="${contact}" target="_blank" rel="noopener noreferrer">${t('Consultar un trámite')} ${waIcon}</a></div>
+<div id="wa-wrapper">
+  <a id="whatsapp-icon" href="${contact}" target="_blank" rel="noopener noreferrer" aria-label="${t('Consultar por WhatsApp')}" aria-controls="whatsapp-widget" aria-expanded="false">
+    <img src="${prefix}assets/img/WhatsApp.svg" alt="" width="30" height="30">
+  </a>
+  <section id="whatsapp-widget" style="display:none" aria-label="WhatsApp · TB Abogados"
+           data-inquiry="${esc(inquiry)}" data-subject="${t('Gestión de trámites de documentos')}">
+    <header>
+      <img src="${prefix}assets/img/logo-tb-marcas-96.webp" alt="" width="40" height="40">
+      <div><strong>TB Abogados</strong><small id="chat-profile-sub"></small></div>
+      <button type="button" aria-label="${chat.close}" data-close-chat>×</button>
+    </header>
+    <div id="chat-box" aria-live="polite">
+      <div id="msg1" style="display:none">${chat.hello} 👋</div>
+      <div id="msg2" style="display:none">${chat.question}</div>
+      <div id="typing" style="display:none" aria-hidden="true">•••</div>
+    </div>
+    <div>
+      <input id="chat-input" type="text" placeholder="${chat.input}" aria-label="${chat.input}">
+      <button id="send-button" type="button" aria-label="${t('Consultar por WhatsApp')}"><img src="${prefix}assets/img/WhatsApp.svg" alt="" width="22" height="22"></button>
+    </div>
+  </section>
+</div>
+<script src="${prefix}js/whatsapp-widget.js?v=20261216-wa" defer></script>
 <script src="${prefix}js/tramites-documentos.js?v=20261216" defer></script>
 </body></html>`;
 return {target:path.join(root,page),html:syncNavbar(html,page)+'\n',url,modifiedAt};

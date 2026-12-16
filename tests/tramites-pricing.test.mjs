@@ -218,3 +218,21 @@ test('EN y PT publican el mismo catálogo en USD a partir de los precios finales
     }
   }
 });
+
+test('las tres versiones ofrecen un chat flotante con acceso directo en el idioma de la página',()=>{
+  for (const [suffix,greeting] of [['','Hola,'],['en/','Hello,'],['pt/','Olá,']]) {
+    const html=fs.readFileSync(new URL('../servicios/tramites-documentos/'+suffix+'index.html',import.meta.url),'utf8');
+    for (const id of ['whatsapp-icon','whatsapp-widget','chat-box','chat-input','send-button','msg1','msg2','typing']) {
+      assert.equal(html.split('id="'+id+'"').length,2,suffix+id);
+    }
+    const link=new URL(html.match(/id="whatsapp-icon" href="([^"]+)"/)[1]);
+    assert.equal(link.origin+link.pathname,'https://wa.me/5491127804770');
+    const message=link.searchParams.get('text');
+    assert.ok(message.startsWith(greeting));
+    assert.ok(html.includes('data-inquiry="'+message+'"'));
+    assert.ok(html.includes('data-close-chat'));
+    const prefix=suffix?'../../../':'../../';
+    assert.ok(html.includes('src="'+prefix+'js/whatsapp-widget.js'));
+    assert.ok(html.includes('src="'+prefix+'assets/img/WhatsApp.svg"'));
+  }
+});
