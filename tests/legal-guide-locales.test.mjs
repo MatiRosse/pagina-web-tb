@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { guideIndexes, foreignTrademarkGuides, syncNavbar } from '../scripts/navbar-template.mjs';
+import { guideIndexes, foreignTrademarkGuides, trademarkSearchGuides, syncNavbar } from '../scripts/navbar-template.mjs';
 
 const origin = 'https://tbabogados.com.ar/';
 const languages = { es: 'es-AR', en: 'en', pt: 'pt-BR' };
@@ -10,7 +10,7 @@ const read = route => fs.readFileSync(`${route}index.html`, 'utf8');
 const schemas = html => [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1]));
 
 test('guide indexes and articles have reciprocal language annotations and their own canonical', () => {
-  for (const routes of [guideIndexes, foreignTrademarkGuides]) {
+  for (const routes of [guideIndexes, foreignTrademarkGuides, trademarkSearchGuides]) {
     for (const [lang, route] of Object.entries(routes)) {
       const html = read(route);
       assert.match(html, new RegExp(`<html lang="${languages[lang]}"`));
@@ -61,5 +61,21 @@ test('old article URLs redirect immediately, and the sitemap lists only the new 
     assert.ok(html.includes(`rel="canonical" href="${origin + foreignTrademarkGuides[lang]}"`));
     assert.ok(!sitemap.includes(`<loc>${origin + legacy}</loc>`));
     for (const route of [guideIndexes[lang], foreignTrademarkGuides[lang]]) assert.ok(sitemap.includes(`<loc>${origin + route}</loc>`));
+  }
+});
+
+test('the trademark search guide is public and listed in each language', () => {
+  const sitemap = fs.readFileSync('sitemap.xml', 'utf8');
+  for (const [lang, route] of Object.entries(trademarkSearchGuides)) {
+    const html = read(route);
+    const index = read(guideIndexes[lang]);
+    const url = origin + route;
+    assert.doesNotMatch(html, /borrador|draft|rascunho|noindex|nofollow/i);
+    assert.ok(sitemap.includes(`<loc>${url}</loc>`));
+    const links = [...index.matchAll(/<article\b[^]*?<\/article>/g)].map(([card]) =>
+      new URL(card.match(/href="([^"]+)"/)[1], origin + guideIndexes[lang]).href);
+    assert.equal(links.filter(link => link === url).length, 1);
+    const items = schemas(index).find(s => s['@type'] === 'CollectionPage').mainEntity.itemListElement;
+    assert.equal(items[links.indexOf(url)].url, url);
   }
 });

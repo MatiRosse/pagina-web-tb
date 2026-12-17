@@ -65,6 +65,12 @@ export const foreignTrademarkGuides = {
   pt: 'pt/guias-juridicos/registrar-marca-argentina/'
 };
 
+export const trademarkSearchGuides = {
+  es: 'guias-legales/como-saber-si-una-marca-esta-registrada/',
+  en: 'en/legal-guides/trademark-search-argentina/',
+  pt: 'pt/guias-juridicos/como-saber-se-uma-marca-esta-registrada-na-argentina/'
+};
+
 const localizedSections = ['servicios/tramites-documentos', 'nosotros', 'contacto', 'dra-bulgheroni', 'dr-bulgheroni', 'dra-tassara'];
 
 export function pageLanguage(html) {
@@ -83,6 +89,7 @@ function languageRoutes(page) {
   }
   if (Object.values(guideIndexes).includes(route)) return guideIndexes;
   if (Object.values(foreignTrademarkGuides).includes(route)) return foreignTrademarkGuides;
+  if (Object.values(trademarkSearchGuides).includes(route)) return trademarkSearchGuides;
   const trademarks = { es: 'servicios/marcas/', en: 'servicios/marcas/en/', pt: 'servicios/marcas/pt/' };
   if (['servicios/traducciones-publicas/', 'servicios/traducciones-publicas/en/'].includes(route)) {
     return { es: 'servicios/traducciones-publicas/', en: 'servicios/traducciones-publicas/en/', pt: 'pt/', fallbackLanguages: ['pt'] };
