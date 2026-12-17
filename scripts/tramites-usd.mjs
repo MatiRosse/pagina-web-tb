@@ -13,8 +13,12 @@ export function validateUSD({source, date, buy}, now = new Date()) {
   return {source, date, buy};
 }
 
-export function usd(ars, buy) {
-  return Math.round(ars * 100 / buy) / 100;
+// Partir siempre del precio final en pesos. El recargo internacional solo
+// corresponde a modalidades, y se redondea una sola vez, en dólares.
+export function usd(ars, buy, {extra = false} = {}) {
+  const percent = extra ? 100 : 120;
+  const dollars = (ars * percent) / (100 * buy);
+  return Math.ceil(dollars - Number.EPSILON * dollars);
 }
 
 async function json(url, fetcher) {

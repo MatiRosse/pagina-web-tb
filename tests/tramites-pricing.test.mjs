@@ -168,7 +168,7 @@ test('cada consulta abre el WhatsApp vigente con el trámite y la jurisdicción 
   }
 });
 
-import {closing,fromAPI,fromTable,updateUSD,validateUSD} from '../scripts/tramites-usd.mjs';
+import {usd,closing,fromAPI,fromTable,updateUSD,validateUSD} from '../scripts/tramites-usd.mjs';
 
 test('se usa exclusivamente el comprador minorista B 9791, sin sustituirlo por el vendedor',async()=>{
   const sale={idVariable:4,descripcion:'Tipo de Cambio Minorista ($ por USD) Comunicación B 9791 - Promedio vendedor',periodicidad:'D'};
@@ -189,6 +189,16 @@ test('se usa exclusivamente el comprador minorista B 9791, sin sustituirlo por e
   assert.deepEqual(saved,last);
 });
 
+test('USD suma el 20 % a las modalidades, redondea al entero superior y conserva enteros exactos',()=>{
+  assert.equal(usd(25500,1593.676),20);
+  assert.equal(usd(47000,1593.676),36);
+  assert.equal(usd(36000,1593.676),28);
+  assert.equal(usd(34500,1593.676),26);
+  assert.equal(usd(25000,1500),20);
+  assert.equal(usd(25000,1499.999),21);
+  assert.equal(usd(25000,1500,{extra:true}),17);
+});
+
 test('EN y PT publican el mismo catálogo en USD a partir de los precios finales argentinos',()=>{
   const read=path=>fs.readFileSync(new URL('../'+path,import.meta.url),'utf8');
   const dir='servicios/tramites-documentos/';
@@ -207,11 +217,12 @@ test('EN y PT publican el mismo catálogo en USD a partir de los precios finales
     for (const s of services) {
       const item=catalog.find(i=>i.url===url+'#'+s.id);
       const card=html.split('<article class="doc-card" id="'+s.id+'"')[1].split('</article>')[0];
-      const convert=p=>Math.round(100*p/buy)/100;
+      const convert=p=>Math.ceil(p*1.2/buy);
       assert.deepEqual((item.offers||[]).map(o=>[o.priceCurrency,o.price]),s.options.map(o=>['USD',convert(o.price)]));
-      for (const {price} of [...s.options,...s.extras]) {
-        if(price!==undefined) assert.ok(card.includes('USD '+convert(price).toLocaleString(lang,{minimumFractionDigits:2})),s.id);
-      }
+      const prices=[...s.options.map(o=>convert(o.price)),
+        ...s.extras.filter(e=>e.price!==undefined).map(e=>Math.ceil(e.price/buy))];
+      assert.deepEqual([...card.matchAll(/USD ([0-9.,]+)/g)].map(m=>m[1]),prices.map(p=>p.toLocaleString(lang)),s.id);
+      assert.doesNotMatch(card,/<strong>\d+[.,]\d{2}<\/strong><span class="doc-price-currency">USD/);
       const main=s.options.filter(o=>o.label!=='Servicio de búsqueda').map(o=>convert(o.price));
       assert.ok(card.includes('data-price="'+(main.length?Math.min(...main):999999999)+'"'));
       assert.ok(new URL(card.match(/href="(https:\/\/wa\.me[^"]+)"/)[1]).searchParams.get('text').startsWith(lang==='en'?'Hello,':'Olá,'));

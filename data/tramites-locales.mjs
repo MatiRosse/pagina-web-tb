@@ -186,7 +186,7 @@ export function localizedData(data, lang, convert) {
       return {...s,title,description,keywords:[s.title,s.keywords].join(' '),
         options:s.options.map(o=>({...o,searchOnly:o.label==='Servicio de búsqueda',
           label:t(o.label),time:duration(o.time),note:t(o.note),price:convert(o.price)})),
-        extras:s.extras.map(e=>({...e,label:t(e.label),price:e.price===undefined?undefined:convert(e.price)}))
+        extras:s.extras.map(e=>({...e,label:t(e.label),price:e.price===undefined?undefined:convert(e.price,{extra:true})}))
       };
     })
   };
