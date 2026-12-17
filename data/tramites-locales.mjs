@@ -50,7 +50,7 @@ const labels = {
   "Ir al contenido": ["Skip to content", "Ir para o conteúdo"],
   "Gestión documental · TB Abogados": ["Document services · TB Abogados", "Serviços de documentação · TB Abogados"],
   "Trámites de documentos": ["Argentine documents", "Documentos argentinos"],
-  "Partidas, apostillas, informes y más. Encontrá el trámite que necesitás y conocé su precio.": ["Get Argentine certificates, apostilles and registry reports from abroad. Compare options and prices in US dollars.", "Solicite certidões, apostilas e relatórios na Argentina mesmo estando no exterior. Compare opções e preços em dólares americanos."],
+  "Partidas, apostillas, informes y más. Encontrá el trámite que necesitás y conocé su precio.": ["Get Argentine certificates, apostilles and registry reports from abroad.", "Solicite certidões, apostilas e relatórios na Argentina mesmo estando no exterior. Compare opções e preços em dólares americanos."],
   "Buscar mi trámite": ["Find a document", "Buscar documento"],
   "Consultar por WhatsApp": ["Ask on WhatsApp", "Falar pelo WhatsApp"],
   "Toda Argentina": ["Across Argentina", "Em toda a Argentina"],
