@@ -83,18 +83,24 @@
     </url>
     <url>
         <loc>https://tbabogados.com.ar/servicios/marcas/</loc>
-        <lastmod>2026-12-15</lastmod>
+        <lastmod>2026-12-27</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://tbabogados.com.ar/servicios/marcas/registro-en-argentina-desde-el-exterior/</loc>
-        <lastmod>2026-10-07</lastmod>
+        <lastmod>2026-12-27</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://tbabogados.com.ar/servicios/marcas/en/</loc>
+        <lastmod>2026-12-27</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://tbabogados.com.ar/servicios/marcas/corresponsales/</loc>
         <lastmod>2026-12-27</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
@@ -225,7 +231,7 @@
     </url>
     <url>
         <loc>https://tbabogados.com.ar/guias-legales/transferencia-de-marcas-inpi/</loc>
-        <lastmod>2026-12-26</lastmod>
+        <lastmod>2026-12-27</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
@@ -243,7 +249,7 @@
     </url>
     <url>
         <loc>https://tbabogados.com.ar/guias-legales/registrar-marca-argentina-siendo-extranjero/</loc>
-        <lastmod>2026-11-02</lastmod>
+        <lastmod>2026-12-27</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
