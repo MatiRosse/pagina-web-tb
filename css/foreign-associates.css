@@ -1,0 +1,69 @@
+/* Shared only by the two foreign associate pages. */
+body[data-page-type="foreign-associate"] main .ti-hero {
+  padding: clamp(2.2rem,5vw,5rem) 0;
+  background: linear-gradient(110deg,#fffefa,#f6f3ec);
+  text-align:left;
+}
+.ti-hero .ti-hero-grid {
+  width:min(100% - 3rem,74rem);
+  grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);
+  gap:clamp(2.5rem,6vw,6rem);
+}
+.ti-hero .ti-hero-grid h1 {font-size:clamp(2.55rem,4.25vw,3.95rem);max-width:20ch;line-height:1.1;margin:0;color:#222;}
+.ti-hero .ti-hero-grid h1::before {content:none}
+.ti-hero .ti-hero-grid .ti-hero-lead {font-size:clamp(1rem,1.4vw,1.15rem);line-height:1.65;color:#464843;margin:1.35rem 0 0;max-width:54ch}
+.ti-hero .ti-hero-grid .ti-actions {justify-content:flex-start;margin:1.55rem 0 0}
+.ti-hero .firm-note {font-size:.88rem;color:#5e605e;margin:1rem 0 0;line-height:1.55}
+.firm-report {background:#222425;color:#f7f6f2;padding:clamp(1.35rem,3vw,2.4rem);border-radius:1rem;box-shadow:0 16px 36px #21221f1c;position:relative;min-width:0}
+.firm-report header {display:flex;align-items:center;justify-content:space-between;gap:.8rem;border-bottom:1px solid #ffffff36;padding-bottom:1.3rem}
+.firm-report header span {font:700 1.6rem/1 'Playfair Display',serif;color:#ebce90}
+.firm-report header small,.firm-report dt {font:700 .72rem/1.45 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#eace96}
+.firm-report header small {text-align:right}
+.firm-report h2 {font:500 clamp(1.42rem,2vw,1.88rem)/1.23 'Playfair Display',serif;color:white;margin:1.4rem 0}
+.firm-report dl {margin:0;display:grid;gap:1rem}
+.firm-report dd {margin:.2rem 0 0;color:#f2f1ef;font:400 .97rem/1.55 Inter,sans-serif}
+.firm-report footer {background:none;color:#dad8d2;margin-top:1.4rem;padding:1rem 0 0;border-top:1px solid #ffffff36;font-size:.82rem}
+.firm-start {padding:clamp(2.5rem,5vw,4.5rem) 0;background:white}
+.firm-start .ti-container {width:min(100% - 3rem,74rem)}
+.firm-start h2 {color:#232524;font:700 clamp(1.9rem,3.1vw,2.65rem)/1.2 'Playfair Display',serif;margin:0 0 1.75rem;text-wrap:balance}
+.firm-options {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.5rem,3.3vw,3.3rem)}
+.firm-options article {border-top:2px solid #c5a059;display:flex;align-items:flex-start;flex-direction:column;padding-top:1.15rem}
+.firm-options h3 {margin:0 0 .75rem;color:#252624;font-size:1.15rem;font-weight:700;line-height:1.4}
+.firm-options p {margin:0 0 .7rem;color:#525658;line-height:1.56}
+.firm-options a,.firm-resources a,.ti-faq-panel p a {color:#76531d;text-decoration:underline;text-underline-offset:4px;font-weight:600}
+.firm-options a {display:inline-flex;align-items:center;gap:.65rem;margin-top:auto;min-height:44px}
+.firm-options a span {font-size:1.3rem}
+.firm-resources {border-top:1px solid #dedbd4;padding-top:1.35rem;margin-top:1.7rem;display:flex;flex-wrap:wrap;gap:.9rem 1.8rem;align-items:baseline;font-size:.94rem}
+.firm-start a:hover,.ti-faq-panel p a:hover {color:#242424}
+#services .trademark-service-card p {font-size:.94rem;color:#525761}
+#services .ti-service-list li {font-size:1rem;line-height:1.55}
+#services.ti-section-dark h2 {color:#fff}
+#services.ti-section-dark .ti-eyebrow,#associate-contact .ti-eyebrow {color:#eace96}
+#associate-contact .ti-quote-intro h2 {color:#fff}
+#associate-contact .ti-quote-intro p:not(.ti-eyebrow) {color:#e1e1e1}
+#associate-contact .ti-form-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+#associate-contact .ti-field,#associate-contact .ti-form,#associate-contact .ti-field input,#associate-contact .ti-field select {min-width:0;max-width:100%}
+#associate-contact .ti-field :is(input,textarea,select){font-size:1rem}
+#associate-contact .ti-quote-intro {overflow-wrap:anywhere}
+#associate-contact {scroll-margin-top:0}
+@media(max-width:900px){
+  .ti-hero .ti-hero-grid {grid-template-columns:minmax(0,1fr);gap:2rem}
+  .ti-hero .ti-hero-grid > div:first-child {margin:0}
+  .ti-hero .ti-hero-grid h1 {font-size:clamp(2rem,7.8vw,3.25rem)}
+  .firm-options {grid-template-columns:1fr}
+  .firm-options p {margin-bottom:.25rem}
+  .firm-resources {display:grid}
+}
+@media(max-width:640px){
+  .ti-hero .ti-hero-grid,.firm-start .ti-container {width:calc(100% - 2.5rem)}
+  #associate-contact .ti-form-grid {grid-template-columns:minmax(0,1fr)}
+  #associate-contact .ti-field-full {grid-column:1/-1}
+  #associate-contact .ti-form {padding:1rem}
+  #associate-contact .ti-quote-layout {grid-template-columns:minmax(0,1fr)}
+  .ti-hero .ti-hero-grid .ti-actions {gap:.65rem}
+  .ti-hero .ti-hero-grid .ti-eyebrow {font-size:.71rem}
+  .ti-section h2,.ti-hero h1,.ti-faq-button {overflow-wrap:anywhere}
+}
+body.trademark-international main #services.firm-start {margin:0}
+#services.firm-start + section {margin-top:clamp(2rem,4vw,3rem)}
+#services.firm-start + .ti-section {margin-top:0}
