@@ -91,7 +91,8 @@
 .tb-nav-consumer-panel { top: 0; left: 100%; width: 264px; }
 .tb-nav-consumer-panel::before { content: ''; position: absolute; inset: 0 100% 0 auto; width: 8px; }
 .tb-nav-consumer > .tb-nav-consumer-row .tb-nav-icon:last-child { transform: rotate(-90deg); }
-.tb-nav-calculators-panel { width: 320px; max-height: calc(100dvh - 88px); overflow-y: auto; }
+#nav-servicios, .tb-nav-calculators-panel { max-height: calc(100dvh - 88px); overflow-y: auto; overscroll-behavior: contain; }
+.tb-nav-calculators-panel { width: 320px; }
 .tb-nav-languages-panel { right: 0; left: auto; width: 176px; }
 .tb-nav-flag { display: inline-block; flex: 0 0 22px; width: 22px; height: 15px; border: 1px solid rgba(148,163,184,.45); border-radius: 2px; object-fit: cover; box-shadow: 0 1px 2px rgba(15,23,42,.16); }
 .tb-navbar .tb-nav-language-button { gap: 6px; font-size: 14px; }
@@ -122,6 +123,9 @@
     .tb-nav-menu-button, .tb-navbar #mob-menu { display: none; }
 }
 @media (max-width: 1279px) { .tb-navbar { background: rgba(30,30,30,.92); } }
+@media (max-width: 399px) {
+    .tb-nav-mobile-services { grid-template-columns: minmax(0, 1fr); }
+}
 @media (max-width: 359px) { .tb-nav-brand-name { font-size: 20px; } }
 @media (max-height: 650px) and (min-width: 1280px) {
     .tb-navbar .tb-nav-option { padding-top: 5px; padding-bottom: 5px; font-size: 14px; }

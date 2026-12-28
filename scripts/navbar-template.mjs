@@ -38,6 +38,7 @@ const copy = {
 // A single ordered list is used for both desktop and mobile, in all three languages.
 const services = [
   ['marcas', 'trademark', 'Marcas', 'Trademarks', 'Marcas'],
+  ['corresponsales', 'briefcase', 'Corresponsales de marcas', 'Foreign associates', 'Correspondentes de marcas'],
   ['tramites-documentos', 'document', 'Trámites de documentos', 'Document Services', 'Trâmites de documentos'],
   ['traducciones-publicas', 'language', 'Traducciones públicas', 'Sworn Translations', 'Traduções públicas'],
   ['despidos', 'document', 'Despidos', 'Dismissals', 'Rescisões'],
@@ -58,6 +59,11 @@ const calculators = [
   ['calculadora-alquiler', 'building', 'Calculadora Alquiler', 'Rent Calculator', 'Calculadora de Aluguel'],
   ['calculadora-jubilacion', 'clock', 'Calculadora Jubilación', 'Retirement Calculator', 'Calculadora de Aposentadoria']
 ];
+const associateRoutes = {
+  es: 'servicios/marcas/corresponsales/',
+  en: 'servicios/marcas/en/foreign-associates/',
+  pt: 'servicios/marcas/pt/correspondentes/'
+};
 export const guideIndexes = { es: 'guias-legales/', en: 'en/legal-guides/', pt: 'pt/guias-juridicos/' };
 export const foreignTrademarkGuides = {
   es: 'guias-legales/registrar-marca-argentina-siendo-extranjero/',
@@ -98,9 +104,7 @@ function languageRoutes(page) {
   if ([trademarks.en, trademarks.pt, 'servicios/marcas/registro-en-argentina-desde-el-exterior/'].includes(route)) {
     return { ...trademarks, es: 'servicios/marcas/registro-en-argentina-desde-el-exterior/' };
   }
-  if (['servicios/marcas/en/foreign-associates/', 'servicios/marcas/pt/correspondentes/'].includes(route)) {
-    return { ...trademarks, en: 'servicios/marcas/en/foreign-associates/', pt: 'servicios/marcas/pt/correspondentes/' };
-  }
+  if (Object.values(associateRoutes).includes(route)) return associateRoutes;
   // Spanish-only articles and tools keep their Spanish URL; the other flags lead to the translated home.
   return { ...home, es: route, fallback: true };
 }
@@ -117,14 +121,16 @@ export function renderNavbar(page, language = 'es') {
   const currentAttribute = route => route === activeRoute ? ' aria-current="page"' : '';
   const icon = (name, id = '') => `<svg class="tb-nav-icon" viewBox="0 0 24 24"${id ? ` id="${id}"` : ''} aria-hidden="true" focusable="false"><use href="${prefix}assets/img/navbar-icons.svg#${name}"></use></svg>`;
   const flag = lang => `<img class="tb-nav-flag" src="${prefix}assets/img/flags/${languages[lang].flag}.svg" width="22" height="15" alt="" aria-hidden="true">`;
-  const serviceRoute = item => `servicios/${item[0]}/` + (['marcas', 'tramites-documentos'].includes(item[0]) && language !== 'es' ? `${language}/` : item[0] === 'traducciones-publicas' && language === 'en' ? 'en/' : '');
+  const serviceRoute = item => item[0] === 'corresponsales' ? associateRoutes[language] :
+    `servicios/${item[0]}/` + (['marcas', 'tramites-documentos'].includes(item[0]) && language !== 'es' ? `${language}/` : item[0] === 'traducciones-publicas' && language === 'en' ? 'en/' : '');
   const link = (route, text, classes, iconName = '') => `<a href="${href(route)}" class="${classes}"${currentAttribute(route)}>${iconName ? icon(iconName) : ''}<span>${text}</span></a>`;
   const routes = languageRoutes(page);
   const languageLinks = mobile => Object.keys(languages).map(lang => {
     const option = languages[lang];
+    const locale = routes === associateRoutes && lang === 'es' ? 'es' : option.locale;
     const title = (routes.fallback && lang !== 'es') || routes.fallbackLanguages?.includes(lang)
       ? ` title="${t.fallback[lang] || copy.es.fallback[lang]}"` : '';
-    return `<a data-language="${lang}" href="${href(routes[lang])}" hreflang="${option.locale}" lang="${option.locale}" class="${mobile ? 'tb-nav-mobile-language' : 'tb-nav-option'}"${lang === language ? ' aria-current="page"' : ''}${title}>${flag(lang)}<span>${option.name}</span></a>`;
+    return `<a data-language="${lang}" href="${href(routes[lang])}" hreflang="${locale}" lang="${locale}" class="${mobile ? 'tb-nav-mobile-language' : 'tb-nav-option'}"${lang === language ? ' aria-current="page"' : ''}${title}>${flag(lang)}<span>${option.name}</span></a>`;
   }).join('\n');
   const desktopServices = services.map(item => link(serviceRoute(item), item[index], 'tb-nav-option', item[1])).join('\n');
   const mobileServices = services.map(item => link(serviceRoute(item), item[index], 'tb-nav-mobile-option', item[1])).join('\n');
