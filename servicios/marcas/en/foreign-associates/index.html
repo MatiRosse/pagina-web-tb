@@ -177,61 +177,6 @@ window.dataLayer.push({
             transform: rotate(180deg);
         }
 
-        .final-contact-copy {
-            order: 2;
-            padding: 2rem;
-        }
-
-        .final-contact-photo {
-            height: 18rem;
-            order: 1;
-            position: relative;
-        }
-
-        .final-contact-img {
-            object-position: center 33% !important;
-        }
-
-        .final-contact-professional {
-            position: absolute;
-            inset: auto 0 0;
-            z-index: 1;
-            padding: 3.5rem 1.25rem 1.15rem;
-            color: #fff;
-            background: linear-gradient(to top, rgba(24, 24, 24, 0.92) 0%, rgba(24, 24, 24, 0.68) 48%, transparent 100%);
-            text-decoration: none;
-        }
-
-        .final-contact-professional-name {
-            display: block;
-            margin-bottom: 0.2rem;
-            font-family: 'Playfair Display', serif;
-            font-size: 1.2rem;
-            line-height: 1.25;
-        }
-
-        .final-contact-professional-credentials {
-            display: block;
-            color: #e1c582;
-            font-size: 0.72rem;
-            font-weight: 600;
-            line-height: 1.45;
-            letter-spacing: 0.045em;
-            text-transform: uppercase;
-        }
-
-        .final-contact-professional:hover .final-contact-professional-name,
-        .final-contact-professional:focus-visible .final-contact-professional-name {
-            text-decoration: underline;
-            text-decoration-color: #c5a059;
-            text-underline-offset: 0.25rem;
-        }
-
-        .final-contact-professional:focus-visible {
-            outline: 2px solid #e1c582;
-            outline-offset: -4px;
-        }
-
         .trademark-service-card {
             display: grid;
             grid-template-columns: 3rem minmax(0, 1fr);
@@ -337,8 +282,7 @@ window.dataLayer.push({
             padding-top: 2.5rem;
         }
 
-        body.trademark-international main #services,
-        body.trademark-international main .professional-section-en {
+        body.trademark-international main #services {
             margin-bottom: clamp(2rem, 4vw, 3rem);
         }
 
@@ -381,25 +325,6 @@ window.dataLayer.push({
             }
         }
 
-        @media (min-width: 768px) {
-            .final-contact-card {
-                height: 20rem;
-            }
-
-            .final-contact-copy {
-                order: 1;
-                padding: 2rem 2.5rem;
-            }
-
-            .final-contact-photo {
-                height: 100%;
-                order: 2;
-            }
-
-            .final-contact-img {
-                object-position: center center !important;
-            }
-        }
     </style>
     <link rel="icon" href="../../../../assets/img/logotb.ico" type="image/x-icon">
 
@@ -1936,7 +1861,7 @@ main > section > div.text-center > p.text-gold { color: #87682f; }
 }
 </style>
 <link rel="stylesheet" href="../../../../css/navbar.css?v=aae9a95e28db">
-<link rel="stylesheet" href="../../../../css/foreign-associates.css?v=20261227b">
+<link rel="stylesheet" href="../../../../css/foreign-associates.css?v=20261229a">
 <script defer src="../../../../js/foreign-associates.js"></script>
 </head>
 
@@ -2100,8 +2025,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             </div>
         </section>
         
-        <section class="professional-section-en mb-24 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8" aria-labelledby="professional-title">
-            <div class="final-contact-card grid grid-cols-1 md:grid-cols-3 overflow-hidden rounded-2xl shadow-xl bg-darkblue-900"><div class="final-contact-copy md:col-span-2 text-center flex flex-col items-center justify-center"><p class="text-gold font-medium tracking-widest uppercase text-xs mb-3">PROFESSIONAL RESPONSIBILITY</p><h2 class="font-serif text-3xl md:text-4xl text-white mb-5 max-w-2xl" id="professional-title">Your trademark contact in Buenos Aires</h2><a class="inline-flex btn-solid-gold px-10 py-4 rounded-full font-bold text-lg items-center gap-3 shadow-xl transition-all hover:scale-105" href="../../../../dra-bulgheroni/en/">View professional profile <i class="fa-solid fa-arrow-right"></i></a></div><div class="final-contact-photo overflow-hidden"><img src="../../../../assets/img/dra-bulgheroni-portada.avif" alt="Florencia Bulgheroni" class="final-contact-img w-full h-full object-cover" loading="lazy" decoding="async" width="760" height="950"><a href="../../../../dra-bulgheroni/en/" class="final-contact-professional"><span class="final-contact-professional-name">Florencia Bulgheroni</span><span class="final-contact-professional-credentials">CPACF Tº 137 Fº 145 · INPI Agent 2971</span></a></div></div>
+        <section class="associate-profile" aria-labelledby="professional-title">
+            <div class="final-contact-card">
+                <div class="final-contact-copy">
+                    <p>Professional responsibility</p>
+                    <h2 id="professional-title">Your trademark contact in Buenos Aires</h2>
+                    <a class="btn-solid-gold" href="../../../../dra-bulgheroni/en/">View professional profile <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                </div>
+                <div class="final-contact-photo">
+                    <img src="../../../../assets/img/dra-bulgheroni-portada.avif" alt="Florencia Bulgheroni" class="final-contact-img" loading="lazy" decoding="async" width="1064" height="1600">
+                    <a href="../../../../dra-bulgheroni/en/" class="final-contact-professional">
+                        <span class="final-contact-professional-name">Florencia Bulgheroni</span>
+                        <span class="final-contact-professional-credentials">CPACF Tº 137 Fº 145 · INPI Agent 2971</span>
+                    </a>
+                </div>
+            </div>
         </section>
         <section id="reviews-section" class="bg-white pt-16 pb-12 px-4 sm:px-6 lg:px-8" aria-labelledby="reviews-title">
             <div class="max-w-7xl mx-auto text-center mb-10"><p class="text-gold-dark font-medium tracking-widest uppercase text-base mb-4">TRUST AND RESULTS</p><h2 class="font-serif text-4xl text-darkblue-900 leading-tight" id="reviews-title">What our clients say</h2></div>

@@ -1,4 +1,4 @@
-/* Shared only by the two foreign associate pages. */
+/* Shared only by the three foreign associate pages. */
 body[data-page-type="foreign-associate"] main .ti-hero {
   padding: clamp(2.2rem,5vw,5rem) 0;
   background: linear-gradient(110deg,#fffefa,#f6f3ec);
@@ -70,3 +70,100 @@ body[data-page-type="foreign-associate"] main .ti-hero {
 body.trademark-international main #services.firm-start {margin:0}
 #services.firm-start + section {margin-top:clamp(2rem,4vw,3rem)}
 #services.firm-start + .ti-section {margin-top:0}
+
+/* Partner profile shared across all three languages. */
+.associate-profile {
+  max-width:64rem;
+  margin:0 auto clamp(2rem,4vw,3rem);
+  padding:0 1rem;
+}
+.final-contact-card,.final-contact-copy .btn-solid-gold {
+  box-shadow:0 20px 25px -5px #0000001a,0 8px 10px -6px #0000001a;
+}
+.final-contact-card {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  overflow:hidden;
+  border-radius:1rem;
+  background:#333;
+}
+.final-contact-copy {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:2rem;
+  text-align:center;
+}
+.final-contact-copy p {
+  margin:0 0 .75rem;
+  font:500 .75rem/1rem Inter,sans-serif;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:#c5a059;
+}
+.final-contact-copy h2 {
+  margin:0 0 1.25rem;
+  color:white;
+  font:400 1.875rem/2.25rem 'Playfair Display',serif;
+}
+.final-contact-copy .btn-solid-gold {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:.75rem;
+  max-width:100%;
+  padding:1rem clamp(1rem,calc(25vw - 3.5rem),2.5rem);
+  border-radius:999px;
+  color:#22252b;
+  font:700 1.125rem/1.75rem Inter,sans-serif;
+  text-decoration:none;
+}
+.final-contact-copy .btn-solid-gold:focus-visible {outline:2px solid white;outline-offset:4px}
+.final-contact-photo {
+  position:relative;
+  grid-row:1;
+  height:max(18rem,calc((100vw - 2rem) * .8));
+  overflow:hidden;
+}
+.final-contact-img {width:100%;height:100%;object-fit:cover;object-position:center 33%}
+.final-contact-professional {
+  position:absolute;
+  inset:auto 0 0;
+  padding:3.5rem 1.25rem 1.15rem;
+  background:linear-gradient(to top,rgba(24,24,24,.92),rgba(24,24,24,.76) 60%,transparent);
+  text-decoration:none;
+}
+.final-contact-professional-name {
+  display:block;
+  margin-bottom:.2rem;
+  color:#fff;
+  text-shadow:0 1px 4px rgba(0,0,0,.65);
+  font:400 1.2rem/1.25 'Playfair Display',serif;
+}
+.final-contact-professional-credentials {
+  display:block;
+  color:#e1c582;
+  font:600 .72rem/1.45 Inter,sans-serif;
+  letter-spacing:.045em;
+  text-wrap:balance;
+  text-transform:uppercase;
+}
+.final-contact-professional:is(:hover,:focus-visible) .final-contact-professional-name {
+  text-decoration:underline #c5a059;
+  text-underline-offset:.25rem;
+}
+.final-contact-professional:focus-visible {outline:2px solid #e1c582;outline-offset:-4px}
+@media(min-width:640px){
+  .associate-profile {padding-inline:1.5rem}
+}
+@media(min-width:768px){
+  .final-contact-card {grid-template-columns:minmax(0,2fr) minmax(0,1fr);min-height:20rem}
+  .final-contact-copy {padding:2rem 2.5rem}
+  .final-contact-copy h2 {font-size:2.25rem;line-height:2.5rem}
+  .final-contact-photo {grid-column:2;height:auto}
+  .final-contact-img {position:absolute;inset:0;object-position:center}
+}
+@media(min-width:1024px){
+  .associate-profile {padding-inline:2rem}
+}
